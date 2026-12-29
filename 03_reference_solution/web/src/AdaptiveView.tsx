@@ -53,10 +53,19 @@ interface QueuedOp {
   expected_version: number;
 }
 
+interface InFlightBatch {
+  idempotencyKey: string;
+  body: {
+    client_id: string;
+    operations: QueuedOp[];
+  };
+}
+
 type Lang = 'zh' | 'en';
 type ChartMetric = 'cpu' | 'mem' | 'rtt';
 
 const QUEUE_STORAGE_KEY = 'pulsebridge_offline_queue_v1';
+const INFLIGHT_STORAGE_KEY = 'pulsebridge_inflight_batch_v1';
 
 const COPY = {
   zh: {
@@ -70,7 +79,7 @@ const COPY = {
     filtersBtn: '筛选与档位',
     summaryOnline: '在线',
     summaryDegraded: '降级告警',
-    summaryQueue: '离线队列',
+    summaryQueue: '待同步',
     prev: '上一页',
     next: '下一页',
     exportCsv: '导出 CSV',
@@ -83,12 +92,27 @@ const COPY = {
     dispatch: '立即下发',
     queueAdd: '加入离线队列',
     queueFlush: '同步队列',
+    queueClear: '清空待同步',
     autoPrefix: '自动',
     pollPrefix: '轮询',
     budgetPrefix: '上限',
     netOfflineList: '后端连接中断，当前展示已缓存列表；可将控制指令暂存离线队列，恢复后一键同步。',
-    netOfflineAction: '网络暂不可用，请先加入离线队列待恢复后重试。',
+    netOfflineAction: '网络暂不可用，待同步批次已持久化保存（原幂等键保留），恢复后可直接重试。',
     netOfflineEnv: '遥测接口暂不可达，请检查微服务连接状态。',
+    negotiateErr: (status: number) => `视口能力协商返回异常 (${status})，已沿用上次适配配置。`,
+    listErr: (status: number) => `设备列表请求失败 (${status})，请稍后重试。`,
+    envErr: (id: string, status: number) => `设备 ${id} 遥测包络获取失败 (${status})。`,
+    cmdConflict: (err: string) => `版本冲突：设备已被其他终端更新，请刷新后重试 (${err})`,
+    cmdFail: (status: number, err: string) => `指令下发失败 (${status}): ${err}`,
+    cmdSuccess: (mode: string, id: string, ver: number) => `已下发 ${mode} 至 ${id}（v${ver}）`,
+    queuedMsg: (id: string, mode: string, ver: number) => `已写入本地离线队列：${id} → ${mode}（预期 v${ver}）`,
+    syncConflict: (err: string) => `批量同步发生版本冲突，已原子回滚零脏写 (${err})，可点“清空待同步”清理过期项。`,
+    syncFail: (status: number) => `队列同步失败 (${status})，原批次键与请求体已保留，可安全重试。`,
+    syncSuccess: (count: number, opId: string, replayed: boolean) =>
+      replayed
+        ? `已通过原幂等键安全重放确认 ${count} 条指令（${opId}），未重复递增版本。`
+        : `已原子同步 ${count} 条离线指令（${opId}）`,
+    queueCleared: '已清空本地待同步与冻结批次缓存。',
   },
   en: {
     title: 'PulseBridge CrossAPI Console',
@@ -101,7 +125,7 @@ const COPY = {
     filtersBtn: 'Filters & Profile',
     summaryOnline: 'Online',
     summaryDegraded: 'Degraded',
-    summaryQueue: 'Queued',
+    summaryQueue: 'Pending Sync',
     prev: 'Prev',
     next: 'Next',
     exportCsv: 'Export CSV',
@@ -114,12 +138,27 @@ const COPY = {
     dispatch: 'Dispatch',
     queueAdd: 'Queue Offline',
     queueFlush: 'Flush Queue',
+    queueClear: 'Clear Queue',
     autoPrefix: 'Auto',
     pollPrefix: 'Poll',
     budgetPrefix: 'Budget',
-    netOfflineList: 'Backend unreachable; showing cached devices. Stage changes in the offline queue and flush when restored.',
-    netOfflineAction: 'Backend connection unavailable. Save this action to the offline queue to retry once reconnected.',
+    netOfflineList: 'Backend unreachable; showing cached devices. Stage changes offline and flush once restored.',
+    netOfflineAction: 'Connection lost; frozen batch key and payload preserved for safe idempotent retry.',
     netOfflineEnv: 'Telemetry endpoint unreachable; verify microservice availability.',
+    negotiateErr: (status: number) => `Capability negotiation failed (${status}); keeping previous profile.`,
+    listErr: (status: number) => `Failed to load device list (${status}); please retry shortly.`,
+    envErr: (id: string, status: number) => `Failed to fetch telemetry envelope for ${id} (${status}).`,
+    cmdConflict: (err: string) => `Version conflict: device updated elsewhere (${err}). Refresh and retry.`,
+    cmdFail: (status: number, err: string) => `Command rejected (${status}): ${err}`,
+    cmdSuccess: (mode: string, id: string, ver: number) => `Dispatched ${mode} to ${id} (v${ver})`,
+    queuedMsg: (id: string, mode: string, ver: number) => `Queued offline: ${id} -> ${mode} (expected v${ver})`,
+    syncConflict: (err: string) => `Batch version conflict (${err}): atomically aborted. Use Clear Queue to discard stale ops.`,
+    syncFail: (status: number) => `Queue sync failed (${status}); persisted key and payload retained for retry.`,
+    syncSuccess: (count: number, opId: string, replayed: boolean) =>
+      replayed
+        ? `Idempotent replay confirmed ${count} op(s) (${opId}); version unchanged.`
+        : `Atomically synced ${count} queued op(s) (${opId})`,
+    queueCleared: 'Cleared local pending queue and frozen retry batch.',
   },
 } as const;
 
@@ -132,6 +171,32 @@ function readStoredQueue(): QueuedOp[] {
   } catch {
     return [];
   }
+}
+
+function readStoredInFlight(): InFlightBatch | null {
+  try {
+    const raw = window.localStorage.getItem(INFLIGHT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (
+      parsed &&
+      typeof parsed.idempotencyKey === 'string' &&
+      parsed.body &&
+      Array.isArray(parsed.body.operations)
+    ) {
+      return parsed as InFlightBatch;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function makeBatchKey(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return `ui-sync-${crypto.randomUUID()}`;
+  }
+  return `ui-sync-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
 function detectDeviceClass(width: number): string {
@@ -162,6 +227,7 @@ export default function AdaptiveView() {
 
   const [nextMode, setNextMode] = useState<string>('turbo');
   const [queue, setQueue] = useState<QueuedOp[]>(() => readStoredQueue());
+  const [inFlight, setInFlight] = useState<InFlightBatch | null>(() => readStoredInFlight());
   const [banner, setBanner] = useState<{ tone: 'info' | 'warn'; text: string } | null>(null);
   const [busy, setBusy] = useState<boolean>(false);
 
@@ -174,6 +240,18 @@ export default function AdaptiveView() {
       // ignore storage quota failure
     }
   }, [queue]);
+
+  useEffect(() => {
+    try {
+      if (inFlight) {
+        window.localStorage.setItem(INFLIGHT_STORAGE_KEY, JSON.stringify(inFlight));
+      } else {
+        window.localStorage.removeItem(INFLIGHT_STORAGE_KEY);
+      }
+    } catch {
+      // ignore storage quota failure
+    }
+  }, [inFlight]);
 
   useEffect(() => {
     const onResize = () => {
@@ -205,7 +283,7 @@ export default function AdaptiveView() {
         }),
       });
       if (!res.ok) {
-        setBanner({ tone: 'warn', text: `视口能力协商返回异常 (${res.status})，已沿用上次适配配置。` });
+        setBanner({ tone: 'warn', text: COPY[lang].negotiateErr(res.status) });
         return;
       }
       const data: NegotiateResponse = await res.json();
@@ -235,7 +313,7 @@ export default function AdaptiveView() {
     try {
       const res = await fetch(`/api/v1/devices?${params.toString()}`);
       if (!res.ok) {
-        setBanner({ tone: 'warn', text: `设备列表请求失败 (${res.status})，请稍后重试。` });
+        setBanner({ tone: 'warn', text: COPY[lang].listErr(res.status) });
         return;
       }
       const data = await res.json();
@@ -246,7 +324,6 @@ export default function AdaptiveView() {
         setSelectedId(list[0].id);
       }
 
-      // Lightweight fleet status count check
       const allRes = await fetch('/api/v1/devices?page_size=100');
       if (allRes.ok) {
         const allData = await allRes.json();
@@ -275,7 +352,7 @@ export default function AdaptiveView() {
     try {
       const res = await fetch(`/api/v1/devices/${encodeURIComponent(selectedId)}/envelope?${params.toString()}`);
       if (!res.ok) {
-        setBanner({ tone: 'warn', text: `设备 ${selectedId} 遥测包络获取失败 (${res.status})。` });
+        setBanner({ tone: 'warn', text: COPY[lang].envErr(selectedId, res.status) });
         return;
       }
       const env: DeviceEnvelope = await res.json();
@@ -322,11 +399,11 @@ export default function AdaptiveView() {
           tone: 'warn',
           text:
             res.status === 409
-              ? `版本冲突：设备已被其他终端更新，请刷新后重试 (${body.error ?? '409'})`
-              : `指令下发失败 (${res.status}): ${body.error ?? '未知错误'}`,
+              ? t.cmdConflict(String(body.error ?? '409'))
+              : t.cmdFail(res.status, String(body.error ?? 'error')),
         });
       } else {
-        setBanner({ tone: 'info', text: `已下发 ${nextMode} 至 ${envelope.device.id}（v${body.device.version}）` });
+        setBanner({ tone: 'info', text: t.cmdSuccess(nextMode, envelope.device.id, body.device.version) });
         await Promise.all([loadDevices(), loadEnvelope()]);
       }
     } catch {
@@ -338,8 +415,11 @@ export default function AdaptiveView() {
 
   const enqueueOp = () => {
     if (!envelope) return;
-    const nextExpected =
-      queue.filter((q) => q.device_id === envelope.device.id).length + envelope.device.version;
+    const inFlightOffset = inFlight
+      ? inFlight.body.operations.filter((op) => op.device_id === envelope.device.id).length
+      : 0;
+    const queuedOffset = queue.filter((q) => q.device_id === envelope.device.id).length;
+    const nextExpected = envelope.device.version + inFlightOffset + queuedOffset;
     setQueue((prev) => [
       ...prev,
       {
@@ -351,26 +431,50 @@ export default function AdaptiveView() {
     ]);
     setBanner({
       tone: 'info',
-      text: `已写入本地离线队列：${envelope.device.id} → ${nextMode}（预期 v${nextExpected}）`,
+      text: t.queuedMsg(envelope.device.id, nextMode, nextExpected),
     });
   };
 
+  const clearPendingSync = () => {
+    setQueue([]);
+    setInFlight(null);
+    window.localStorage.removeItem(QUEUE_STORAGE_KEY);
+    window.localStorage.removeItem(INFLIGHT_STORAGE_KEY);
+    setBanner({ tone: 'info', text: t.queueCleared });
+  };
+
   const flushQueue = async () => {
-    if (queue.length === 0) return;
+    const activeBatch: InFlightBatch | null =
+      inFlight ??
+      (queue.length > 0
+        ? {
+            idempotencyKey: makeBatchKey(),
+            body: {
+              client_id: negotiation?.profile ?? 'web-client',
+              operations: queue,
+            },
+          }
+        : null);
+    if (!activeBatch) return;
+
+    // Persist exact key + body BEFORE sending and clear staged queue so new ops never mutate this batch
+    if (!inFlight) {
+      setInFlight(activeBatch);
+      setQueue([]);
+      window.localStorage.setItem(INFLIGHT_STORAGE_KEY, JSON.stringify(activeBatch));
+      window.localStorage.setItem(QUEUE_STORAGE_KEY, '[]');
+    }
+
     setBusy(true);
     setBanner(null);
     try {
-      const key = `ui-sync-${Date.now()}-${queue.length}`;
       const res = await fetch('/api/v1/devices/sync-queue', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Idempotency-Key': key,
+          'Idempotency-Key': activeBatch.idempotencyKey,
         },
-        body: JSON.stringify({
-          client_id: negotiation?.profile ?? 'web-client',
-          operations: queue,
-        }),
+        body: JSON.stringify(activeBatch.body),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -378,12 +482,20 @@ export default function AdaptiveView() {
           tone: 'warn',
           text:
             res.status === 409
-              ? `批量同步发生版本冲突，已原子回滚零脏写 (${body.error ?? '409'})`
-              : `队列同步失败 (${res.status})，本地缓存已保留。`,
+              ? t.syncConflict(String(body.error ?? '409'))
+              : t.syncFail(res.status),
         });
       } else {
-        setQueue([]);
-        setBanner({ tone: 'info', text: `已原子同步 ${body.applied_count} 条离线指令（${body.operation_id}）` });
+        setInFlight(null);
+        window.localStorage.removeItem(INFLIGHT_STORAGE_KEY);
+        setBanner({
+          tone: 'info',
+          text: t.syncSuccess(
+            Number(body.applied_count ?? activeBatch.body.operations.length),
+            String(body.operation_id ?? 'ok'),
+            Boolean(body.replayed)
+          ),
+        });
         await Promise.all([loadDevices(), loadEnvelope()]);
       }
     } catch {
@@ -429,6 +541,7 @@ export default function AdaptiveView() {
   const totalPages = Math.max(1, Math.ceil(totalDevices / Math.max(1, pageSize)));
   const startRow = totalDevices === 0 ? 0 : (page - 1) * pageSize + 1;
   const endRow = Math.min(totalDevices, page * pageSize);
+  const pendingCount = (inFlight ? inFlight.body.operations.length : 0) + queue.length;
 
   return (
     <div
@@ -468,7 +581,7 @@ export default function AdaptiveView() {
                 {t.summaryDegraded} {fleetCounts.degraded}
               </button>
               <span className="pb-pill pb-pill-queue">
-                {t.summaryQueue} {queue.length}
+                {t.summaryQueue} {pendingCount}
               </span>
             </div>
 
@@ -737,11 +850,23 @@ export default function AdaptiveView() {
                 type="button"
                 className="pb-btn ctrl-touch"
                 data-testid="queue-flush-btn"
-                disabled={busy || queue.length === 0}
+                disabled={busy || pendingCount === 0}
                 onClick={flushQueue}
               >
-                {t.queueFlush} ({queue.length})
+                {t.queueFlush} ({pendingCount})
               </button>
+
+              {pendingCount > 0 && (
+                <button
+                  type="button"
+                  className="pb-btn pb-btn-compact ctrl-touch"
+                  data-testid="queue-clear-btn"
+                  disabled={busy}
+                  onClick={clearPendingSync}
+                >
+                  {t.queueClear}
+                </button>
+              )}
             </div>
           </aside>
         )}

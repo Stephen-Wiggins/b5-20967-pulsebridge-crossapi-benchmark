@@ -457,10 +457,14 @@ async function main() {
           const consoleErrors = [];
           const pageErrors = [];
           const badResponses = [];
+          let expectingSyncAbort = false;
           const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
           const page = await context.newPage();
           page.on('console', (msg) => {
-            if (msg.type() === 'error') consoleErrors.push(msg.text());
+            if (msg.type() === 'error') {
+              if (expectingSyncAbort && msg.text().includes('ERR_FAILED')) return;
+              consoleErrors.push(msg.text());
+            }
           });
           page.on('pageerror', (err) => pageErrors.push(err.message));
           page.on('response', (res) => {
@@ -568,16 +572,55 @@ async function main() {
           await page.click('[data-testid="queue-add-btn"]');
           await page.waitForFunction(() => document.querySelector('[data-testid="queue-flush-btn"]')?.textContent?.includes('(1)'));
 
-          // Reload BEFORE flushing to verify localStorage queue persistence (mobile starts collapsed -> flush is in inspector below)
+          // Reload BEFORE flushing to verify localStorage queue persistence
           await page.reload({ waitUntil: 'networkidle' });
           await page.waitForFunction(() => document.querySelector('[data-testid="queue-flush-btn"]')?.textContent?.includes('(1)'));
           await page.click('[data-testid="filters-toggle"]');
           await page.selectOption('[data-testid="zone-filter"]', 'north-bay');
           await page.waitForSelector('[data-testid="device-card-gw-nb-04"]', { timeout: 5000 });
           await page.click('[data-testid="device-card-gw-nb-04"]');
-          await page.click('[data-testid="queue-flush-btn"]');
-          await page.waitForFunction(() => document.querySelector('[data-testid="inspector-mode"]')?.textContent?.trim() === 'standby');
 
+          // Simulate dropped HTTP response AFTER server commits sync-queue:
+          // first sync hits server and commits, then client sees network abort;
+          // after reload, retrying MUST reuse the exact persisted Idempotency-Key & body,
+          // returning 200 replay with ZERO duplicate version bump and clearing queue!
+          let dropFirstSync = true;
+          await page.route('**/api/v1/devices/sync-queue', async (route) => {
+            if (dropFirstSync) {
+              dropFirstSync = false;
+              await route.fetch();
+              expectingSyncAbort = true;
+              await route.abort('failed');
+              return;
+            }
+            await route.continue();
+          });
+          await page.click('[data-testid="queue-flush-btn"]');
+          await page.waitForSelector('[data-testid="status-banner"]', { timeout: 5000 });
+          expectingSyncAbort = false;
+          await page.waitForFunction(() => document.querySelector('[data-testid="queue-flush-btn"]')?.textContent?.includes('(1)'));
+
+          await page.reload({ waitUntil: 'networkidle' });
+          await page.waitForFunction(() => document.querySelector('[data-testid="queue-flush-btn"]')?.textContent?.includes('(1)'));
+          await page.click('[data-testid="filters-toggle"]');
+          await page.selectOption('[data-testid="zone-filter"]', 'north-bay');
+          await page.waitForSelector('[data-testid="device-card-gw-nb-04"]', { timeout: 5000 });
+          await page.click('[data-testid="device-card-gw-nb-04"]');
+
+          // Retry flush in EN mode to also verify EN banner copy has zero hardcoded Chinese
+          await page.click('[data-testid="lang-toggle"]');
+          await page.click('[data-testid="queue-flush-btn"]');
+          await page.waitForFunction(() => document.querySelector('[data-testid="queue-flush-btn"]')?.textContent?.includes('(0)'));
+          const postReplayCheck = await page.evaluate(() => ({
+            mode: document.querySelector('[data-testid="inspector-mode"]')?.textContent?.trim(),
+            subline: document.querySelector('.pb-subline')?.textContent?.trim(),
+            bannerText: document.querySelector('[data-testid="status-banner"]')?.textContent?.trim() || '',
+          }));
+          assert(postReplayCheck.mode === 'standby', `Expected standby after replay, got ${postReplayCheck.mode}`);
+          assert(postReplayCheck.subline?.includes('v3'), `Expected single version bump v3 (no duplicate bump), got ${postReplayCheck.subline}`);
+          assert(!/[\u4e00-\u9fff]/.test(postReplayCheck.bannerText), `EN mode banner leaked Chinese: ${postReplayCheck.bannerText}`);
+
+          await page.unroute('**/api/v1/devices/sync-queue');
           await page.reload({ waitUntil: 'networkidle' });
           await page.click('[data-testid="filters-toggle"]');
           await page.selectOption('[data-testid="zone-filter"]', 'north-bay');
@@ -585,7 +628,8 @@ async function main() {
           await page.click('[data-testid="device-card-gw-nb-04"]');
           await page.waitForFunction(() => document.querySelector('[data-testid="inspector-mode"]')?.textContent?.trim() === 'standby');
 
-          assert(consoleErrors.length === 0 && pageErrors.length === 0 && badResponses.length === 0, `Browser errors: console=${consoleErrors.join(';')} page=${pageErrors.join(';')} net=${badResponses.join(';')}`);
+          const filteredBad = badResponses.filter((x) => !x.includes('sync-queue') || !x.startsWith('net::'));
+          assert(consoleErrors.length === 0 && pageErrors.length === 0 && filteredBad.length === 0, `Browser errors: console=${consoleErrors.join(';')} page=${pageErrors.join(';')} net=${filteredBad.join(';')}`);
           return { desk_pts: deskCheck.points, mob_pts: mobCheck.points, eink_pts: einkCheck.pts, min_touch_px: Math.round(mobCheck.minHeight) };
         } finally {
           await browser.close();
