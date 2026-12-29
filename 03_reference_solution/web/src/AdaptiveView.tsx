@@ -113,6 +113,7 @@ const COPY = {
         ? `已通过原幂等键安全重放确认 ${count} 条指令（${opId}），未重复递增版本。`
         : `已原子同步 ${count} 条离线指令（${opId}）`,
     queueCleared: '已清空本地待同步与冻结批次缓存。',
+    inFlightLocked: '当前设备有待确认的冻结同步批次，请先点击“同步队列”确认回执或“清空待同步”后再下发/追加指令。',
   },
   en: {
     title: 'PulseBridge CrossAPI Console',
@@ -159,6 +160,7 @@ const COPY = {
         ? `Idempotent replay confirmed ${count} op(s) (${opId}); version unchanged.`
         : `Atomically synced ${count} queued op(s) (${opId})`,
     queueCleared: 'Cleared local pending queue and frozen retry batch.',
+    inFlightLocked: 'This device has an unconfirmed retry batch. Flush Queue or Clear Queue before issuing new ops.',
   },
 } as const;
 
@@ -413,13 +415,14 @@ export default function AdaptiveView() {
     }
   };
 
+  const selectedLockedByInFlight = Boolean(
+    inFlight && envelope && inFlight.body.operations.some((op) => op.device_id === envelope.device.id)
+  );
+
   const enqueueOp = () => {
-    if (!envelope) return;
-    const inFlightOffset = inFlight
-      ? inFlight.body.operations.filter((op) => op.device_id === envelope.device.id).length
-      : 0;
+    if (!envelope || selectedLockedByInFlight) return;
     const queuedOffset = queue.filter((q) => q.device_id === envelope.device.id).length;
-    const nextExpected = envelope.device.version + inFlightOffset + queuedOffset;
+    const nextExpected = envelope.device.version + queuedOffset;
     setQueue((prev) => [
       ...prev,
       {
@@ -813,6 +816,12 @@ export default function AdaptiveView() {
               </div>
             </div>
 
+            {selectedLockedByInFlight && (
+              <div className="pb-banner pb-banner-warn" data-testid="inflight-lock-hint">
+                {t.inFlightLocked}
+              </div>
+            )}
+
             <div className="pb-action-bar">
               <select
                 className="ctrl-touch"
@@ -830,7 +839,7 @@ export default function AdaptiveView() {
                 type="button"
                 className="pb-btn pb-btn-primary ctrl-touch"
                 data-testid="dispatch-btn"
-                disabled={busy}
+                disabled={busy || selectedLockedByInFlight}
                 onClick={dispatchCommand}
               >
                 {t.dispatch}
@@ -840,7 +849,7 @@ export default function AdaptiveView() {
                 type="button"
                 className="pb-btn ctrl-touch"
                 data-testid="queue-add-btn"
-                disabled={busy}
+                disabled={busy || selectedLockedByInFlight}
                 onClick={enqueueOp}
               >
                 {t.queueAdd}

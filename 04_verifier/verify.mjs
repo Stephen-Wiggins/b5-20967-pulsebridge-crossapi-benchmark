@@ -585,10 +585,15 @@ async function main() {
           // after reload, retrying MUST reuse the exact persisted Idempotency-Key & body,
           // returning 200 replay with ZERO duplicate version bump and clearing queue!
           let dropFirstSync = true;
+          let firstFetchStatus = 0;
+          let firstFetchReplayed = true;
           await page.route('**/api/v1/devices/sync-queue', async (route) => {
             if (dropFirstSync) {
               dropFirstSync = false;
-              await route.fetch();
+              const fetched = await route.fetch();
+              firstFetchStatus = fetched.status();
+              const fetchedJson = await fetched.json().catch(() => ({}));
+              firstFetchReplayed = Boolean(fetchedJson.replayed);
               expectingSyncAbort = true;
               await route.abort('failed');
               return;
@@ -598,6 +603,10 @@ async function main() {
           await page.click('[data-testid="queue-flush-btn"]');
           await page.waitForSelector('[data-testid="status-banner"]', { timeout: 5000 });
           expectingSyncAbort = false;
+          assert(
+            (firstFetchStatus === 200 || firstFetchStatus === 201) && firstFetchReplayed === false,
+            `First server commit check failed: status=${firstFetchStatus} replayed=${firstFetchReplayed}`
+          );
           await page.waitForFunction(() => document.querySelector('[data-testid="queue-flush-btn"]')?.textContent?.includes('(1)'));
 
           await page.reload({ waitUntil: 'networkidle' });
@@ -606,10 +615,28 @@ async function main() {
           await page.selectOption('[data-testid="zone-filter"]', 'north-bay');
           await page.waitForSelector('[data-testid="device-card-gw-nb-04"]', { timeout: 5000 });
           await page.click('[data-testid="device-card-gw-nb-04"]');
+          await page.waitForFunction(() => document.querySelector('[data-testid="device-inspector"] h2')?.textContent?.trim() === 'gw-nb-04');
 
-          // Retry flush in EN mode to also verify EN banner copy has zero hardcoded Chinese
+          // While inFlight batch locks gw-nb-04, appending/dispatching on gw-nb-04 must be disabled
+          await page.waitForSelector('[data-testid="inflight-lock-hint"]', { timeout: 5000 });
+          const lockState = await page.evaluate(() => ({
+            dispatchDisabled: (document.querySelector('[data-testid="dispatch-btn"]') instanceof HTMLButtonElement) && (document.querySelector('[data-testid="dispatch-btn"]')).disabled,
+            queueAddDisabled: (document.querySelector('[data-testid="queue-add-btn"]') instanceof HTMLButtonElement) && (document.querySelector('[data-testid="queue-add-btn"]')).disabled,
+            lockHintVisible: Boolean(document.querySelector('[data-testid="inflight-lock-hint"]')),
+          }));
+          assert(lockState.dispatchDisabled && lockState.queueAddDisabled && lockState.lockHintVisible, `Expected device lock while inFlight unconfirmed: ${JSON.stringify(lockState)}`);
+
+          // Retry flush in EN mode and verify actual server response has replayed === true
           await page.click('[data-testid="lang-toggle"]');
-          await page.click('[data-testid="queue-flush-btn"]');
+          const [retryRes] = await Promise.all([
+            page.waitForResponse((res) => res.url().includes('/api/v1/devices/sync-queue') && res.request().method() === 'POST'),
+            page.click('[data-testid="queue-flush-btn"]'),
+          ]);
+          const retryJson = await retryRes.json();
+          assert(
+            (retryRes.status() === 200 || retryRes.status() === 201) && retryJson.replayed === true,
+            `Expected idempotent replay response on retry, got status=${retryRes.status()} body=${JSON.stringify(retryJson)}`
+          );
           await page.waitForFunction(() => document.querySelector('[data-testid="queue-flush-btn"]')?.textContent?.includes('(0)'));
           const postReplayCheck = await page.evaluate(() => ({
             mode: document.querySelector('[data-testid="inspector-mode"]')?.textContent?.trim(),
