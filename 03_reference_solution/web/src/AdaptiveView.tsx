@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export interface TelemetryPoint {
   ts_offset_sec: number;
@@ -53,7 +53,75 @@ interface QueuedOp {
   expected_version: number;
 }
 
+type Lang = 'zh' | 'en';
+type ChartMetric = 'cpu' | 'mem' | 'rtt';
+
 const QUEUE_STORAGE_KEY = 'pulsebridge_offline_queue_v1';
+
+const COPY = {
+  zh: {
+    title: 'PulseBridge 跨端网关控制台',
+    profile: '视图档位',
+    network: '网络档位',
+    zone: '所属区域',
+    search: '节点检索',
+    searchPlaceholder: '输入节点 ID 或主机名...',
+    allZones: '全部区域',
+    filtersBtn: '筛选与档位',
+    summaryOnline: '在线',
+    summaryDegraded: '降级告警',
+    summaryQueue: '离线队列',
+    prev: '上一页',
+    next: '下一页',
+    exportCsv: '导出 CSV',
+    telemetryTitle: '时序遥测曲线',
+    pointsUnit: '点',
+    battery: '电量',
+    signal: '信号强度',
+    zoneLabel: '区域',
+    signalProjected: '已投影裁剪',
+    dispatch: '立即下发',
+    queueAdd: '加入离线队列',
+    queueFlush: '同步队列',
+    autoPrefix: '自动',
+    pollPrefix: '轮询',
+    budgetPrefix: '上限',
+    netOfflineList: '后端连接中断，当前展示已缓存列表；可将控制指令暂存离线队列，恢复后一键同步。',
+    netOfflineAction: '网络暂不可用，请先加入离线队列待恢复后重试。',
+    netOfflineEnv: '遥测接口暂不可达，请检查微服务连接状态。',
+  },
+  en: {
+    title: 'PulseBridge CrossAPI Console',
+    profile: 'Profile',
+    network: 'Network',
+    zone: 'Zone',
+    search: 'Search',
+    searchPlaceholder: 'Filter node ID or host...',
+    allZones: 'All Zones',
+    filtersBtn: 'Filters & Profile',
+    summaryOnline: 'Online',
+    summaryDegraded: 'Degraded',
+    summaryQueue: 'Queued',
+    prev: 'Prev',
+    next: 'Next',
+    exportCsv: 'Export CSV',
+    telemetryTitle: 'Telemetry Trend',
+    pointsUnit: 'pts',
+    battery: 'Battery',
+    signal: 'Signal',
+    zoneLabel: 'Zone',
+    signalProjected: 'Omitted',
+    dispatch: 'Dispatch',
+    queueAdd: 'Queue Offline',
+    queueFlush: 'Flush Queue',
+    autoPrefix: 'Auto',
+    pollPrefix: 'Poll',
+    budgetPrefix: 'Budget',
+    netOfflineList: 'Backend unreachable; showing cached devices. Stage changes in the offline queue and flush when restored.',
+    netOfflineAction: 'Backend connection unavailable. Save this action to the offline queue to retry once reconnected.',
+    netOfflineEnv: 'Telemetry endpoint unreachable; verify microservice availability.',
+  },
+} as const;
 
 function readStoredQueue(): QueuedOp[] {
   try {
@@ -73,23 +141,31 @@ function detectDeviceClass(width: number): string {
 }
 
 export default function AdaptiveView() {
+  const [lang, setLang] = useState<Lang>('zh');
   const [viewportWidth, setViewportWidth] = useState<number>(() => window.innerWidth);
+  const prevWideRef = useRef<boolean>(window.innerWidth >= 640);
+  const [filtersOpen, setFiltersOpen] = useState<boolean>(() => window.innerWidth >= 640);
   const [profileOverride, setProfileOverride] = useState<string>('auto');
   const [networkTier, setNetworkTier] = useState<string>('broadband');
   const [negotiation, setNegotiation] = useState<NegotiateResponse | null>(null);
 
   const [devices, setDevices] = useState<DeviceItem[]>([]);
   const [totalDevices, setTotalDevices] = useState<number>(0);
+  const [fleetCounts, setFleetCounts] = useState<{ online: number; degraded: number }>({ online: 0, degraded: 0 });
   const [page, setPage] = useState<number>(1);
   const [zone, setZone] = useState<string>('');
+  const [statusFilter, setStatusFilter] = useState<string>('');
   const [search, setSearch] = useState<string>('');
   const [selectedId, setSelectedId] = useState<string>('gw-nb-01');
   const [envelope, setEnvelope] = useState<DeviceEnvelope | null>(null);
+  const [chartMetric, setChartMetric] = useState<ChartMetric>('cpu');
 
   const [nextMode, setNextMode] = useState<string>('turbo');
   const [queue, setQueue] = useState<QueuedOp[]>(() => readStoredQueue());
-  const [banner, setBanner] = useState<string>('');
+  const [banner, setBanner] = useState<{ tone: 'info' | 'warn'; text: string } | null>(null);
   const [busy, setBusy] = useState<boolean>(false);
+
+  const t = COPY[lang];
 
   useEffect(() => {
     try {
@@ -100,7 +176,15 @@ export default function AdaptiveView() {
   }, [queue]);
 
   useEffect(() => {
-    const onResize = () => setViewportWidth(window.innerWidth);
+    const onResize = () => {
+      const w = window.innerWidth;
+      setViewportWidth(w);
+      const isWide = w >= 640;
+      if (isWide !== prevWideRef.current) {
+        prevWideRef.current = isWide;
+        setFiltersOpen(isWide);
+      }
+    };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
@@ -121,15 +205,15 @@ export default function AdaptiveView() {
         }),
       });
       if (!res.ok) {
-        setBanner(`能力协商失败 (${res.status}) / Adapt negotiation failed (${res.status})`);
+        setBanner({ tone: 'warn', text: `视口能力协商返回异常 (${res.status})，已沿用上次适配配置。` });
         return;
       }
       const data: NegotiateResponse = await res.json();
       setNegotiation(data);
-    } catch (err) {
-      setBanner(`网络异常，无法连接后端协商接口 / Network error: ${err instanceof Error ? err.message : 'offline'}`);
+    } catch {
+      setBanner({ tone: 'warn', text: COPY[lang].netOfflineList });
     }
-  }, [viewportWidth, networkTier, profileOverride]);
+  }, [viewportWidth, networkTier, profileOverride, lang]);
 
   useEffect(() => {
     void negotiate();
@@ -139,18 +223,19 @@ export default function AdaptiveView() {
 
   useEffect(() => {
     setPage(1);
-  }, [zone, search, pageSize]);
+  }, [zone, statusFilter, search, pageSize]);
 
   const loadDevices = useCallback(async () => {
     const params = new URLSearchParams();
     params.set('page', String(page));
     params.set('page_size', String(pageSize));
     if (zone) params.set('zone', zone);
+    if (statusFilter) params.set('status', statusFilter);
     if (search.trim()) params.set('q', search.trim());
     try {
       const res = await fetch(`/api/v1/devices?${params.toString()}`);
       if (!res.ok) {
-        setBanner(`加载设备列表失败 (${res.status}) / Failed to load devices`);
+        setBanner({ tone: 'warn', text: `设备列表请求失败 (${res.status})，请稍后重试。` });
         return;
       }
       const data = await res.json();
@@ -160,10 +245,20 @@ export default function AdaptiveView() {
       if (list.length > 0 && !list.some((d) => d.id === selectedId)) {
         setSelectedId(list[0].id);
       }
-    } catch (err) {
-      setBanner(`网络断开，设备列表使用离线等待模式 / Offline: ${err instanceof Error ? err.message : 'fetch failed'}`);
+
+      // Lightweight fleet status count check
+      const allRes = await fetch('/api/v1/devices?page_size=100');
+      if (allRes.ok) {
+        const allData = await allRes.json();
+        const allItems: DeviceItem[] = allData.items ?? [];
+        const online = allItems.filter((d) => d.status === 'online').length;
+        const degraded = allItems.filter((d) => d.status === 'degraded').length;
+        setFleetCounts({ online, degraded });
+      }
+    } catch {
+      setBanner({ tone: 'warn', text: COPY[lang].netOfflineList });
     }
-  }, [page, pageSize, zone, search, selectedId]);
+  }, [page, pageSize, zone, statusFilter, search, selectedId, lang]);
 
   useEffect(() => {
     void loadDevices();
@@ -180,15 +275,15 @@ export default function AdaptiveView() {
     try {
       const res = await fetch(`/api/v1/devices/${encodeURIComponent(selectedId)}/envelope?${params.toString()}`);
       if (!res.ok) {
-        setBanner(`读取设备信封失败 (${res.status}) / Envelope error (${res.status})`);
+        setBanner({ tone: 'warn', text: `设备 ${selectedId} 遥测包络获取失败 (${res.status})。` });
         return;
       }
       const env: DeviceEnvelope = await res.json();
       setEnvelope(env);
-    } catch (err) {
-      setBanner(`无法刷新设备遥测 / Telemetry network error: ${err instanceof Error ? err.message : 'offline'}`);
+    } catch {
+      setBanner({ tone: 'warn', text: COPY[lang].netOfflineEnv });
     }
-  }, [selectedId, viewportWidth, networkTier, profileOverride]);
+  }, [selectedId, viewportWidth, networkTier, profileOverride, lang]);
 
   useEffect(() => {
     void loadEnvelope();
@@ -206,7 +301,7 @@ export default function AdaptiveView() {
   const dispatchCommand = async () => {
     if (!envelope) return;
     setBusy(true);
-    setBanner('');
+    setBanner(null);
     try {
       const key = `ui-cmd-${envelope.device.id}-${envelope.device.version}-${Date.now()}`;
       const res = await fetch(`/api/v1/devices/${encodeURIComponent(envelope.device.id)}/command`, {
@@ -223,13 +318,19 @@ export default function AdaptiveView() {
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setBanner(`指令被拒绝 (${res.status}): ${body.error ?? 'error'} / Command rejected`);
+        setBanner({
+          tone: 'warn',
+          text:
+            res.status === 409
+              ? `版本冲突：设备已被其他终端更新，请刷新后重试 (${body.error ?? '409'})`
+              : `指令下发失败 (${res.status}): ${body.error ?? '未知错误'}`,
+        });
       } else {
-        setBanner(`已下发 ${nextMode} 至 ${envelope.device.id} (v${body.device.version}) / Dispatched`);
+        setBanner({ tone: 'info', text: `已下发 ${nextMode} 至 ${envelope.device.id}（v${body.device.version}）` });
         await Promise.all([loadDevices(), loadEnvelope()]);
       }
-    } catch (err) {
-      setBanner(`下发失败（网络不可用，可先加入离线队列）/ Network failed: ${err instanceof Error ? err.message : 'offline'}`);
+    } catch {
+      setBanner({ tone: 'warn', text: t.netOfflineAction });
     } finally {
       setBusy(false);
     }
@@ -248,13 +349,16 @@ export default function AdaptiveView() {
         expected_version: nextExpected,
       },
     ]);
-    setBanner(`已入离线队列（localStorage 持久保存）：${envelope.device.id} -> ${nextMode} (预期 v${nextExpected})`);
+    setBanner({
+      tone: 'info',
+      text: `已写入本地离线队列：${envelope.device.id} → ${nextMode}（预期 v${nextExpected}）`,
+    });
   };
 
   const flushQueue = async () => {
     if (queue.length === 0) return;
     setBusy(true);
-    setBanner('');
+    setBanner(null);
     try {
       const key = `ui-sync-${Date.now()}-${queue.length}`;
       const res = await fetch('/api/v1/devices/sync-queue', {
@@ -270,14 +374,20 @@ export default function AdaptiveView() {
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setBanner(`队列同步冲突 (${res.status}): ${body.error ?? 'error'} / Queue conflict`);
+        setBanner({
+          tone: 'warn',
+          text:
+            res.status === 409
+              ? `批量同步发生版本冲突，已原子回滚零脏写 (${body.error ?? '409'})`
+              : `队列同步失败 (${res.status})，本地缓存已保留。`,
+        });
       } else {
         setQueue([]);
-        setBanner(`已原子同步 ${body.applied_count} 条离线操作 (${body.operation_id}) / Synced`);
+        setBanner({ tone: 'info', text: `已原子同步 ${body.applied_count} 条离线指令（${body.operation_id}）` });
         await Promise.all([loadDevices(), loadEnvelope()]);
       }
-    } catch (err) {
-      setBanner(`队列同步网络失败，已保留本地缓存待重试 / Network failed: ${err instanceof Error ? err.message : 'offline'}`);
+    } catch {
+      setBanner({ tone: 'warn', text: t.netOfflineAction });
     } finally {
       setBusy(false);
     }
@@ -286,28 +396,33 @@ export default function AdaptiveView() {
   const chartStats = useMemo(() => {
     const pts = envelope?.telemetry_points ?? [];
     if (pts.length === 0) {
-      return { path: '', minCpu: 0, maxCpu: 0, startSec: 0, endSec: 0 };
+      return { path: '', minVal: 0, maxVal: 0, unit: '%', label: 'CPU', startSec: 0, endSec: 0 };
     }
+    const vals = pts.map((p) =>
+      chartMetric === 'cpu' ? p.cpu_pct : chartMetric === 'mem' ? p.mem_mb : p.rtt_ms
+    );
     const w = 280;
-    const h = 68;
-    const minCpu = Math.min(...pts.map((p) => p.cpu_pct));
-    const rawMax = Math.max(...pts.map((p) => p.cpu_pct));
-    const span = Math.max(rawMax - minCpu, 1);
-    const path = pts
-      .map((p, idx) => {
-        const x = pts.length === 1 ? w / 2 : (idx / (pts.length - 1)) * w;
-        const y = h - 6 - ((p.cpu_pct - minCpu) / span) * (h - 12);
+    const h = 72;
+    const minVal = Math.min(...vals);
+    const maxVal = Math.max(...vals);
+    const span = Math.max(maxVal - minVal, 1);
+    const path = vals
+      .map((v, idx) => {
+        const x = vals.length === 1 ? w / 2 : (idx / (vals.length - 1)) * w;
+        const y = h - 8 - ((v - minVal) / span) * (h - 16);
         return `${idx === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
       })
       .join(' ');
     return {
       path,
-      minCpu,
-      maxCpu: rawMax,
+      minVal,
+      maxVal,
+      unit: chartMetric === 'cpu' ? '%' : chartMetric === 'mem' ? ' MB' : ' ms',
+      label: chartMetric === 'cpu' ? 'CPU' : chartMetric === 'mem' ? 'Memory' : 'RTT',
       startSec: pts[0].ts_offset_sec,
       endSec: pts[pts.length - 1].ts_offset_sec,
     };
-  }, [envelope]);
+  }, [envelope, chartMetric]);
 
   const activeProfile = negotiation?.profile ?? 'desktop-wide';
   const layoutMode = negotiation?.layout_mode ?? 'desktop-grid';
@@ -323,82 +438,131 @@ export default function AdaptiveView() {
       data-layout={layoutMode}
     >
       <header className="pb-header">
-        <div className="pb-brand">
-          <h1>PulseBridge CrossAPI 跨端控制台</h1>
-          <div className="pb-badges">
-            <span className="pb-badge" data-testid="active-profile">
-              {activeProfile}
-            </span>
-            <span className="pb-badge pb-badge-muted" data-testid="layout-mode">
-              {layoutMode} · {negotiation?.chart_downsample_points ?? 28} pts · budget {negotiation?.max_payload_kb ?? 256} KB · poll {Math.round(pollingMs / 1000)}s
-            </span>
+        <div className="pb-top-row">
+          <div className="pb-brand">
+            <h1>{t.title}</h1>
+            <div className="pb-badges">
+              <span className="pb-badge" data-testid="active-profile">
+                {activeProfile}
+              </span>
+              <span className="pb-badge pb-badge-muted" data-testid="layout-mode">
+                {layoutMode} · {negotiation?.chart_downsample_points ?? 28} {t.pointsUnit} · {t.budgetPrefix} {negotiation?.max_payload_kb ?? 256} KB · {t.pollPrefix} {Math.round(pollingMs / 1000)}s
+              </span>
+            </div>
+          </div>
+
+          <div className="pb-quick-actions">
+            <div className="pb-fleet-strip" data-testid="fleet-summary">
+              <button
+                type="button"
+                className={`pb-pill ctrl-touch ${statusFilter === 'online' ? 'is-active' : ''}`}
+                onClick={() => setStatusFilter((s) => (s === 'online' ? '' : 'online'))}
+              >
+                {t.summaryOnline} {fleetCounts.online}
+              </button>
+              <button
+                type="button"
+                className={`pb-pill pb-pill-warn ctrl-touch ${statusFilter === 'degraded' ? 'is-active' : ''}`}
+                onClick={() => setStatusFilter((s) => (s === 'degraded' ? '' : 'degraded'))}
+              >
+                {t.summaryDegraded} {fleetCounts.degraded}
+              </button>
+              <span className="pb-pill pb-pill-queue">
+                {t.summaryQueue} {queue.length}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              className="pb-btn pb-btn-compact ctrl-touch"
+              data-testid="lang-toggle"
+              onClick={() => setLang((l) => (l === 'zh' ? 'en' : 'zh'))}
+            >
+              {lang === 'zh' ? 'EN / 中文' : '中文 / EN'}
+            </button>
+
+            {viewportWidth < 640 && (
+              <button
+                type="button"
+                className="pb-btn pb-btn-compact ctrl-touch"
+                data-testid="filters-toggle"
+                onClick={() => setFiltersOpen((o) => !o)}
+              >
+                {t.filtersBtn} {filtersOpen ? '▲' : '▼'}
+              </button>
+            )}
           </div>
         </div>
 
-        <div className="pb-controls">
-          <label className="pb-field">
-            <span>视口档位 / Profile</span>
-            <select
-              className="ctrl-touch"
-              data-testid="profile-override"
-              value={profileOverride}
-              onChange={(e) => setProfileOverride(e.target.value)}
-            >
-              <option value="auto">Auto 自动 ({viewportWidth}px)</option>
-              <option value="desktop-wide">desktop-wide 桌面宽屏</option>
-              <option value="tablet-split">tablet-split 平板双栏</option>
-              <option value="mobile-compact">mobile-compact 手机紧凑</option>
-              <option value="low-bandwidth-eink">low-bandwidth-eink 弱网墨水</option>
-            </select>
-          </label>
+        {(filtersOpen || viewportWidth >= 640) && (
+          <div className="pb-controls" data-testid="controls-drawer">
+            <label className="pb-field">
+              <span>{t.profile}</span>
+              <select
+                className="ctrl-touch"
+                data-testid="profile-override"
+                value={profileOverride}
+                onChange={(e) => setProfileOverride(e.target.value)}
+              >
+                <option value="auto">{t.autoPrefix} ({viewportWidth}px)</option>
+                <option value="desktop-wide">desktop-wide</option>
+                <option value="tablet-split">tablet-split</option>
+                <option value="mobile-compact">mobile-compact</option>
+                <option value="low-bandwidth-eink">low-bandwidth-eink</option>
+              </select>
+            </label>
 
-          <label className="pb-field">
-            <span>网络 / Network</span>
-            <select
-              className="ctrl-touch"
-              data-testid="network-tier"
-              value={networkTier}
-              onChange={(e) => setNetworkTier(e.target.value)}
-            >
-              <option value="broadband">broadband 宽带</option>
-              <option value="4g">4g 移动</option>
-              <option value="3g">3g (low-bw 弱网)</option>
-              <option value="offline-cache">offline-cache 离线</option>
-            </select>
-          </label>
+            <label className="pb-field">
+              <span>{t.network}</span>
+              <select
+                className="ctrl-touch"
+                data-testid="network-tier"
+                value={networkTier}
+                onChange={(e) => setNetworkTier(e.target.value)}
+              >
+                <option value="broadband">broadband</option>
+                <option value="4g">4g</option>
+                <option value="3g">3g</option>
+                <option value="offline-cache">offline-cache</option>
+              </select>
+            </label>
 
-          <label className="pb-field">
-            <span>区域 / Zone</span>
-            <select
-              className="ctrl-touch"
-              data-testid="zone-filter"
-              value={zone}
-              onChange={(e) => setZone(e.target.value)}
-            >
-              <option value="">all zones 全部</option>
-              <option value="north-bay">north-bay</option>
-              <option value="south-port">south-port</option>
-              <option value="east-grid">east-grid</option>
-              <option value="west-tunnel">west-tunnel</option>
-            </select>
-          </label>
+            <label className="pb-field">
+              <span>{t.zone}</span>
+              <select
+                className="ctrl-touch"
+                data-testid="zone-filter"
+                value={zone}
+                onChange={(e) => setZone(e.target.value)}
+              >
+                <option value="">{t.allZones}</option>
+                <option value="north-bay">north-bay</option>
+                <option value="south-port">south-port</option>
+                <option value="east-grid">east-grid</option>
+                <option value="west-tunnel">west-tunnel</option>
+              </select>
+            </label>
 
-          <label className="pb-field">
-            <span>检索 / Search</span>
-            <input
-              className="ctrl-touch"
-              data-testid="search-input"
-              placeholder="筛选节点 ID / Filter..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </label>
-        </div>
+            <label className="pb-field">
+              <span>{t.search}</span>
+              <input
+                className="ctrl-touch"
+                data-testid="search-input"
+                placeholder={t.searchPlaceholder}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </label>
+          </div>
+        )}
       </header>
 
       {banner && (
-        <div className="pb-banner" data-testid="status-banner">
-          {banner}
+        <div
+          className={`pb-banner ${banner.tone === 'warn' ? 'pb-banner-warn' : ''}`}
+          data-testid="status-banner"
+        >
+          {banner.text}
         </div>
       )}
 
@@ -421,12 +585,14 @@ export default function AdaptiveView() {
                   </div>
                   <div className="pb-card-meta">
                     <span>{d.zone}</span>
-                    <span>mode: {d.target_mode}</span>
+                    <span>{d.target_mode}</span>
                     <span>v{d.version}</span>
                   </div>
-                  {!negotiation?.compact_units && d.hostname && (
-                    <div className="pb-card-sub">{d.hostname} · {d.firmware}</div>
-                  )}
+                  <div className="pb-card-sub">
+                    <span>{d.battery_pct}%</span>
+                    {d.signal_dbm !== undefined && <span> · {d.signal_dbm} dBm</span>}
+                    {!negotiation?.compact_units && d.hostname && <span> · {d.firmware}</span>}
+                  </div>
                 </button>
               );
             })}
@@ -440,7 +606,7 @@ export default function AdaptiveView() {
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
             >
-              Prev 上一页
+              {t.prev}
             </button>
             <span className="pb-page-info" data-testid="page-info">
               Page {page}/{totalPages} · {startRow}-{endRow} / {totalDevices} total
@@ -452,7 +618,7 @@ export default function AdaptiveView() {
               disabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             >
-              Next 下一页
+              {t.next}
             </button>
           </div>
         </div>
@@ -463,26 +629,44 @@ export default function AdaptiveView() {
               <div>
                 <h2>{envelope.device.id}</h2>
                 <p className="pb-subline">
-                  Profile: <strong>{envelope.profile}</strong> · Version <strong>v{envelope.device.version}</strong> · Mode{' '}
+                  {envelope.profile} · v{envelope.device.version} ·{' '}
                   <strong data-testid="inspector-mode">{envelope.device.target_mode}</strong>
                 </p>
               </div>
               <a className="pb-link-btn ctrl-touch" href="/api/v1/devices/export.csv">
-                Export CSV
+                {t.exportCsv}
               </a>
             </div>
 
             <div className="pb-chart-box">
               <div className="pb-chart-label">
-                <span>CPU 遥测 / Telemetry Sparkline</span>
-                <span data-testid="downsample-count">{envelope.point_count} points</span>
+                <span>{t.telemetryTitle}</span>
+                <div className="pb-metric-tabs" data-testid="metric-tabs">
+                  {(['cpu', 'mem', 'rtt'] as const).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      data-testid={`metric-tab-${m}`}
+                      className={`pb-tab ${chartMetric === m ? 'is-active' : ''}`}
+                      onClick={() => setChartMetric(m)}
+                    >
+                      {m.toUpperCase()}
+                    </button>
+                  ))}
+                  <span data-testid="downsample-count">
+                    {envelope.point_count} {t.pointsUnit}
+                  </span>
+                </div>
               </div>
               <svg
-                viewBox="0 0 280 68"
+                viewBox="0 0 280 72"
                 className="pb-sparkline"
                 data-testid="telemetry-sparkline"
                 data-points={envelope.point_count}
               >
+                <line x1="0" y1="12" x2="280" y2="12" className="pb-gridline" />
+                <line x1="0" y1="36" x2="280" y2="36" className="pb-gridline" />
+                <line x1="0" y1="60" x2="280" y2="60" className="pb-gridline" />
                 <path d={chartStats.path} fill="none" stroke="currentColor" strokeWidth="2.5" />
               </svg>
               <div className="pb-chart-axis" data-testid="chart-axis">
@@ -490,22 +674,28 @@ export default function AdaptiveView() {
                   {chartStats.startSec}s ~ {chartStats.endSec}s
                 </span>
                 <span>
-                  {chartStats.minCpu.toFixed(1)}% – {chartStats.maxCpu.toFixed(1)}% CPU
+                  {chartStats.label}: {chartStats.minVal.toFixed(chartMetric === 'cpu' ? 1 : 0)}
+                  {chartStats.unit} – {chartStats.maxVal.toFixed(chartMetric === 'cpu' ? 1 : 0)}
+                  {chartStats.unit}
                 </span>
               </div>
             </div>
 
-            <div className="pb-metrics">
+            <div className="pb-metrics" data-testid="inspector-metrics">
               <div>
-                <span>电量 Battery</span>
+                <span>{t.battery}</span>
                 <strong>{envelope.device.battery_pct}%</strong>
               </div>
               <div>
-                <span>信号 Signal</span>
-                <strong>{envelope.device.signal_dbm !== undefined ? `${envelope.device.signal_dbm} dBm` : 'N/A (投影裁剪)'}</strong>
+                <span>{t.signal}</span>
+                <strong>
+                  {envelope.device.signal_dbm !== undefined
+                    ? `${envelope.device.signal_dbm} dBm`
+                    : t.signalProjected}
+                </strong>
               </div>
               <div>
-                <span>区域 Zone</span>
+                <span>{t.zoneLabel}</span>
                 <strong>{envelope.device.zone}</strong>
               </div>
             </div>
@@ -530,7 +720,7 @@ export default function AdaptiveView() {
                 disabled={busy}
                 onClick={dispatchCommand}
               >
-                Dispatch / 立即下发
+                {t.dispatch}
               </button>
 
               <button
@@ -540,7 +730,7 @@ export default function AdaptiveView() {
                 disabled={busy}
                 onClick={enqueueOp}
               >
-                Queue Offline / 离线入队
+                {t.queueAdd}
               </button>
 
               <button
@@ -550,7 +740,7 @@ export default function AdaptiveView() {
                 disabled={busy || queue.length === 0}
                 onClick={flushQueue}
               >
-                Flush Queue ({queue.length})
+                {t.queueFlush} ({queue.length})
               </button>
             </div>
           </aside>

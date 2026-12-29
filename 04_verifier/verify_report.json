@@ -78,7 +78,7 @@
       "req": "REQ-PERF-BUDGET",
       "ok": true,
       "detail": {
-        "p95_ms": 2.18,
+        "p95_ms": 1.99,
         "desk_bytes": 2477,
         "eink_gzip_bytes": 348
       }

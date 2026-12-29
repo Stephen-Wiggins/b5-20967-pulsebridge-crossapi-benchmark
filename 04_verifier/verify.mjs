@@ -481,6 +481,19 @@ async function main() {
           assert(deskCheck.profile === 'desktop-wide' && !deskCheck.overflow && deskCheck.points >= 24, `Desktop UI check failed: ${JSON.stringify(deskCheck)}`);
           if (reportPath) await page.screenshot({ path: path.join(shotsDir, 'desktop-1280.png'), fullPage: false });
 
+          // Verify bilingual language toggle + metric tab switching (CPU -> Memory -> RTT -> CPU)
+          await page.click('[data-testid="metric-tab-mem"]');
+          await page.waitForFunction(() => document.querySelector('[data-testid="chart-axis"]')?.textContent?.includes('Memory:'));
+          await page.click('[data-testid="metric-tab-rtt"]');
+          await page.waitForFunction(() => document.querySelector('[data-testid="chart-axis"]')?.textContent?.includes('RTT:'));
+          await page.click('[data-testid="metric-tab-cpu"]');
+          await page.waitForFunction(() => document.querySelector('[data-testid="chart-axis"]')?.textContent?.includes('CPU:'));
+
+          await page.click('[data-testid="lang-toggle"]');
+          await page.waitForFunction(() => document.querySelector('h1')?.textContent?.includes('CrossAPI'));
+          await page.click('[data-testid="lang-toggle"]');
+          await page.waitForFunction(() => document.querySelector('h1')?.textContent?.includes('跨端'));
+
           // Tablet 768x1024
           await page.setViewportSize({ width: 768, height: 1024 });
           await page.waitForFunction(() => document.querySelector('[data-testid="active-profile"]')?.textContent?.trim() === 'tablet-split');
@@ -488,7 +501,7 @@ async function main() {
           assert(!tabOverflow, 'Tablet 768x1024 horizontal overflow detected');
           if (reportPath) await page.screenshot({ path: path.join(shotsDir, 'tablet-768.png'), fullPage: false });
 
-          // Mobile 390x844
+          // Mobile 390x844 (controls drawer collapses cleanly)
           await page.setViewportSize({ width: 390, height: 844 });
           await page.waitForFunction(() => document.querySelector('[data-testid="active-profile"]')?.textContent?.trim() === 'mobile-compact');
           const mobCheck = await page.evaluate(() => {
@@ -501,10 +514,12 @@ async function main() {
             return {
               overflow: hasOverflow,
               minHeight,
+              controlsCollapsed: !document.querySelector('[data-testid="controls-drawer"]'),
               points: Number(document.querySelector('[data-testid="telemetry-sparkline"]')?.getAttribute('data-points') || '0'),
             };
           });
           assert(!mobCheck.overflow, 'Mobile 390x844 horizontal overflow detected');
+          assert(mobCheck.controlsCollapsed, 'Mobile controls drawer should collapse initially to avoid hogging screen');
           assert(mobCheck.minHeight >= 43.5, `Mobile touch targets too small: minHeight=${mobCheck.minHeight}`);
           assert(mobCheck.points <= 12 && mobCheck.points > 0, `Mobile sparkline points not compacted: ${mobCheck.points}`);
           if (reportPath) await page.screenshot({ path: path.join(shotsDir, 'mobile-390.png'), fullPage: false });
@@ -516,12 +531,29 @@ async function main() {
           await page.click('[data-testid="page-prev"]');
           await page.waitForFunction(() => document.querySelector('[data-testid="page-info"]')?.textContent?.includes('Page 1/'));
 
-          // Low-bandwidth e-ink manual override
+          // Open mobile filters drawer for manual override + filtering
+          await page.click('[data-testid="filters-toggle"]');
+          await page.waitForSelector('[data-testid="controls-drawer"]', { timeout: 3000 });
+
+          // Low-bandwidth e-ink manual override + strict contrast check (prevent white-on-white regression)
           await page.selectOption('[data-testid="profile-override"]', 'low-bandwidth-eink');
           await page.waitForFunction(() => document.querySelector('[data-testid="active-profile"]')?.textContent?.trim() === 'low-bandwidth-eink');
-          const einkPoints = await page.evaluate(() => Number(document.querySelector('[data-testid="telemetry-sparkline"]')?.getAttribute('data-points') || '0'));
-          assert(einkPoints > 0 && einkPoints <= 8, `E-ink downsample points expected <=8, got ${einkPoints}`);
-          if (reportPath) await page.screenshot({ path: path.join(shotsDir, 'eink-mode.png'), fullPage: false });
+          const einkCheck = await page.evaluate(() => {
+            const pts = Number(document.querySelector('[data-testid="telemetry-sparkline"]')?.getAttribute('data-points') || '0');
+            const strong = document.querySelector('[data-testid="inspector-metrics"] strong');
+            const card = document.querySelector('[data-testid="inspector-metrics"] > div');
+            return {
+              pts,
+              strongColor: strong ? getComputedStyle(strong).color : '',
+              cardBg: card ? getComputedStyle(card).backgroundColor : '',
+            };
+          });
+          assert(einkCheck.pts > 0 && einkCheck.pts <= 8, `E-ink downsample points expected <=8, got ${einkCheck.pts}`);
+          assert(
+            einkCheck.strongColor === 'rgb(17, 24, 39)' && einkCheck.cardBg === 'rgb(255, 255, 255)',
+            `E-ink metric contrast failed: color=${einkCheck.strongColor} bg=${einkCheck.cardBg}`
+          );
+          if (reportPath) await page.screenshot({ path: path.join(shotsDir, 'eink-mode.png'), fullPage: true });
 
           // Interactive command + persistent localStorage offline queue across reload
           await page.selectOption('[data-testid="profile-override"]', 'auto');
@@ -536,9 +568,10 @@ async function main() {
           await page.click('[data-testid="queue-add-btn"]');
           await page.waitForFunction(() => document.querySelector('[data-testid="queue-flush-btn"]')?.textContent?.includes('(1)'));
 
-          // Reload BEFORE flushing to verify localStorage queue persistence
+          // Reload BEFORE flushing to verify localStorage queue persistence (mobile starts collapsed -> flush is in inspector below)
           await page.reload({ waitUntil: 'networkidle' });
           await page.waitForFunction(() => document.querySelector('[data-testid="queue-flush-btn"]')?.textContent?.includes('(1)'));
+          await page.click('[data-testid="filters-toggle"]');
           await page.selectOption('[data-testid="zone-filter"]', 'north-bay');
           await page.waitForSelector('[data-testid="device-card-gw-nb-04"]', { timeout: 5000 });
           await page.click('[data-testid="device-card-gw-nb-04"]');
@@ -546,13 +579,14 @@ async function main() {
           await page.waitForFunction(() => document.querySelector('[data-testid="inspector-mode"]')?.textContent?.trim() === 'standby');
 
           await page.reload({ waitUntil: 'networkidle' });
+          await page.click('[data-testid="filters-toggle"]');
           await page.selectOption('[data-testid="zone-filter"]', 'north-bay');
           await page.waitForSelector('[data-testid="device-card-gw-nb-04"]', { timeout: 5000 });
           await page.click('[data-testid="device-card-gw-nb-04"]');
           await page.waitForFunction(() => document.querySelector('[data-testid="inspector-mode"]')?.textContent?.trim() === 'standby');
 
           assert(consoleErrors.length === 0 && pageErrors.length === 0 && badResponses.length === 0, `Browser errors: console=${consoleErrors.join(';')} page=${pageErrors.join(';')} net=${badResponses.join(';')}`);
-          return { desk_pts: deskCheck.points, mob_pts: mobCheck.points, eink_pts: einkPoints, min_touch_px: Math.round(mobCheck.minHeight) };
+          return { desk_pts: deskCheck.points, mob_pts: mobCheck.points, eink_pts: einkCheck.pts, min_touch_px: Math.round(mobCheck.minHeight) };
         } finally {
           await browser.close();
         }
