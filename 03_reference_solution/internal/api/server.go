@@ -52,6 +52,11 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("/", s.handleStatic)
 }
 
+const (
+	defaultListPageSize = 16
+	maxListPageSize     = 100
+)
+
 func (s *Server) handleListDevices(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	items := s.store.List(q.Get("zone"), q.Get("status"), q.Get("q"))
@@ -60,8 +65,10 @@ func (s *Server) handleListDevices(w http.ResponseWriter, r *http.Request) {
 		page = 1
 	}
 	pageSize, _ := strconv.Atoi(q.Get("page_size"))
-	if pageSize <= 0 || pageSize > 100 {
-		pageSize = len(items)
+	if pageSize <= 0 {
+		pageSize = defaultListPageSize
+	} else if pageSize > maxListPageSize {
+		pageSize = maxListPageSize
 	}
 	total := len(items)
 	start := (page - 1) * pageSize
@@ -72,8 +79,13 @@ func (s *Server) handleListDevices(w http.ResponseWriter, r *http.Request) {
 	if end > total {
 		end = total
 	}
+	pageItems := make([]model.Device, end-start)
+	copy(pageItems, items[start:end])
+	for i := range pageItems {
+		pageItems[i].TelemetrySeries = nil
+	}
 	writeJSON(w, http.StatusOK, map[string]any{
-		"items":     items[start:end],
+		"items":     pageItems,
 		"total":     total,
 		"page":      page,
 		"page_size": pageSize,

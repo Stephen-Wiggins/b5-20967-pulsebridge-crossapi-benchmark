@@ -340,7 +340,7 @@ async function main() {
       serverProc = srv.child;
       await waitForHealth(baseUrl);
 
-      const postList = await rawRequest(baseUrl, '/api/v1/devices');
+      const postList = await rawRequest(baseUrl, '/api/v1/devices?page_size=100');
       const byId = new Map(postList.json.items.map((d) => [d.id, d]));
       assert(byId.get('gw-sp-02')?.version === 2 && byId.get('gw-sp-02')?.firmware === 'v2.9.9', 'gw-sp-02 update lost across restart');
       assert(byId.get('gw-eg-01')?.version === 2 && byId.get('gw-eg-01')?.target_mode === 'standby', 'gw-eg-01 sync-queue lost across restart');
@@ -684,6 +684,26 @@ async function main() {
         const p95 = latencies[Math.floor(latencies.length * 0.95)];
         assert(p95 < 80, `p95 latency too high: ${p95.toFixed(2)}ms`);
 
+        const listEink = await rawRequest(baseUrl, '/api/v1/devices?page=1&page_size=6');
+        assert(listEink.status === 200 && listEink.json?.items?.length === 6, `eink list expected 6 items, got ${listEink.status}`);
+        assert(listEink.json.items.every((d) => d.telemetry_series === undefined), 'list endpoint must omit telemetry_series');
+        assert(listEink.buf.length < 12 * 1024, `eink 6-item list payload exceeded 12KB budget: ${listEink.buf.length} bytes`);
+
+        const listDefault = await rawRequest(baseUrl, '/api/v1/devices');
+        assert(
+          listDefault.status === 200 && listDefault.json?.page_size === 16 && listDefault.json?.items?.length === 16 && listDefault.json?.total === 32,
+          `default list pagination unexpected: page_size=${listDefault.json?.page_size} items=${listDefault.json?.items?.length}`
+        );
+        assert(listDefault.json.items.every((d) => d.telemetry_series === undefined), 'default list must omit telemetry_series');
+        assert(listDefault.buf.length < 12 * 1024, `default list payload too large: ${listDefault.buf.length} bytes`);
+
+        const listCapped = await rawRequest(baseUrl, '/api/v1/devices?page_size=999');
+        assert(
+          listCapped.status === 200 && listCapped.json?.page_size === 100 && listCapped.json?.items?.length === 32,
+          `oversized page_size must clamp to max cap (100), got page_size=${listCapped.json?.page_size}`
+        );
+        assert(listCapped.json.items.every((d) => d.telemetry_series === undefined), 'capped list must omit telemetry_series');
+
         const deskRaw = await rawRequest(baseUrl, '/api/v1/devices/gw-nb-01/envelope?width=1280&network=broadband');
         const einkGz = await rawSocketHttpGet(port, '/api/v1/devices/gw-nb-01/envelope?network=3g', { 'Accept-Encoding': 'gzip' });
         const ratio = einkGz.body.length / deskRaw.buf.length;
@@ -705,7 +725,13 @@ async function main() {
           });
           assert(linBuild.status === 0, `GOOS=linux build failed: ${linBuild.stderr}`);
         }
-        return { p95_ms: Number(p95.toFixed(2)), desk_bytes: deskRaw.buf.length, eink_gzip_bytes: einkGz.body.length };
+        return {
+          p95_ms: Number(p95.toFixed(2)),
+          eink_list_bytes: listEink.buf.length,
+          default_list_bytes: listDefault.buf.length,
+          desk_bytes: deskRaw.buf.length,
+          eink_gzip_bytes: einkGz.body.length,
+        };
       },
       { skip: mode === 'func-only' || mode === 'baseline' }
     );
