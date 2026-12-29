@@ -1,0 +1,341 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0b1120;
+  color: #e2e8f0;
+}
+
+.pb-shell {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.pb-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.pb-brand h1 {
+  margin: 0 0 6px 0;
+  font-size: 1.25rem;
+}
+
+.pb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pb-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pb-badge-muted {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+.pb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.pb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.pb-field select,
+.pb-field input,
+.pb-action-bar select {
+  background: #111827;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  min-height: 44px;
+}
+
+.pb-banner {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #0f3a4a;
+  border: 1px solid #0284c7;
+  color: #e0f2fe;
+  font-size: 0.9rem;
+}
+
+.pb-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.pb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-content: start;
+}
+
+.pb-card {
+  width: 100%;
+  text-align: left;
+  background: #111827;
+  color: #e2e8f0;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.pb-card.is-selected {
+  border-color: #38bdf8;
+  background: #0f2537;
+}
+
+.pb-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.pb-status {
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #064e3b;
+  color: #6ee7b7;
+}
+
+.pb-status.st-degraded {
+  background: #78350f;
+  color: #fde68a;
+}
+
+.pb-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.pb-card-sub {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pb-inspector {
+  background: #111827;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-self: start;
+}
+
+.pb-inspector-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pb-inspector-head h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.15rem;
+}
+
+.pb-subline {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.pb-chart-box {
+  background: #0b1120;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.pb-chart-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.pb-sparkline {
+  width: 100%;
+  height: 68px;
+  color: #38bdf8;
+  display: block;
+}
+
+.pb-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pb-metrics > div {
+  background: #0b1120;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.pb-metrics strong {
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+
+.pb-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pb-btn,
+.pb-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.pb-btn-primary {
+  background: #0284c7;
+  border-color: #0369a1;
+}
+
+.pb-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tablet breakpoint & negotiated tablet-split */
+@media (max-width: 1079px) {
+  .pb-workspace {
+    grid-template-columns: 1fr;
+  }
+  .pb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pb-shell[data-layout='tablet-split'] .pb-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Mobile compact & e-ink stack */
+@media (max-width: 639px) {
+  .pb-shell {
+    padding: 12px;
+  }
+  .pb-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pb-grid {
+    grid-template-columns: 1fr;
+  }
+  .pb-action-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
+.pb-shell[data-layout='mobile-stack'] .pb-workspace,
+.pb-shell[data-layout='eink-stack'] .pb-workspace {
+  grid-template-columns: 1fr;
+}
+
+.pb-shell[data-layout='mobile-stack'] .pb-grid,
+.pb-shell[data-layout='eink-stack'] .pb-grid {
+  grid-template-columns: 1fr;
+}
+
+/* High-contrast low-bandwidth e-ink mode */
+.pb-shell.profile-low-bandwidth-eink {
+  background: #f5f4ee;
+  color: #111827;
+}
+.pb-shell.profile-low-bandwidth-eink .pb-card,
+.pb-shell.profile-low-bandwidth-eink .pb-inspector,
+.pb-shell.profile-low-bandwidth-eink .pb-chart-box,
+.pb-shell.profile-low-bandwidth-eink .pb-metrics > div,
+.pb-shell.profile-low-bandwidth-eink .pb-field select,
+.pb-shell.profile-low-bandwidth-eink .pb-field input,
+.pb-shell.profile-low-bandwidth-eink .pb-action-bar select,
+.pb-shell.profile-low-bandwidth-eink .pb-btn,
+.pb-shell.profile-low-bandwidth-eink .pb-link-btn {
+  background: #ffffff;
+  color: #111827;
+  border-color: #111827;
+}
+.pb-shell.profile-low-bandwidth-eink .pb-btn-primary {
+  background: #111827;
+  color: #ffffff;
+}
+.pb-shell.profile-low-bandwidth-eink .pb-sparkline {
+  color: #111827;
+}

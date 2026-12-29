@@ -1,0 +1,6690 @@
+[
+  {
+    "id": "gw-nb-01",
+    "hostname": "gw-nb-01.pulse.internal",
+    "zone": "north-bay",
+    "hardware_class": "arm64-gateway",
+    "firmware": "v2.2.1",
+    "status": "online",
+    "battery_pct": 69,
+    "signal_dbm": -55,
+    "version": 1,
+    "target_mode": "balanced",
+    "hardware_spec": "Dual-NIC arm64-gateway rev-C / 256MB NV-SRAM / thermal zone north-bay",
+    "notes": "Synthetic telemetry node 01 deployed on north-bay corridor segment 1",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 32.8,
+        "mem_mb": 379,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 36.4,
+        "mem_mb": 390,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 39.4,
+        "mem_mb": 401,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 41.6,
+        "mem_mb": 412,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 43.3,
+        "mem_mb": 423,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 44.6,
+        "mem_mb": 434,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 45.9,
+        "mem_mb": 445,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 47.2,
+        "mem_mb": 456,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 49.1,
+        "mem_mb": 467,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 51.5,
+        "mem_mb": 478,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 54.7,
+        "mem_mb": 489,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 58.5,
+        "mem_mb": 500,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 62.9,
+        "mem_mb": 511,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 22.6,
+        "mem_mb": 522,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 27.4,
+        "mem_mb": 533,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 32.0,
+        "mem_mb": 544,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 36.0,
+        "mem_mb": 555,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 39.5,
+        "mem_mb": 566,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 42.2,
+        "mem_mb": 577,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 44.3,
+        "mem_mb": 588,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 45.9,
+        "mem_mb": 599,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 47.1,
+        "mem_mb": 610,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 48.4,
+        "mem_mb": 621,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 49.9,
+        "mem_mb": 632,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 51.8,
+        "mem_mb": 643,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 54.5,
+        "mem_mb": 654,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 57.9,
+        "mem_mb": 665,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 61.9,
+        "mem_mb": 676,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 21.4,
+        "mem_mb": 687,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 26.2,
+        "mem_mb": 698,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 30.9,
+        "mem_mb": 369,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 35.3,
+        "mem_mb": 380,
+        "rtt_ms": 39
+      }
+    ]
+  },
+  {
+    "id": "gw-nb-02",
+    "hostname": "gw-nb-02.pulse.internal",
+    "zone": "north-bay",
+    "hardware_class": "arm64-gateway",
+    "firmware": "v2.3.2",
+    "status": "online",
+    "battery_pct": 76,
+    "signal_dbm": -58,
+    "version": 1,
+    "target_mode": "eco",
+    "hardware_spec": "Dual-NIC arm64-gateway rev-C / 256MB NV-SRAM / thermal zone north-bay",
+    "notes": "Synthetic telemetry node 02 deployed on north-bay corridor segment 2",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 40.1,
+        "mem_mb": 398,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 42.0,
+        "mem_mb": 409,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 43.5,
+        "mem_mb": 420,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 44.7,
+        "mem_mb": 431,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 46.0,
+        "mem_mb": 442,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 47.6,
+        "mem_mb": 453,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 49.7,
+        "mem_mb": 464,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 52.5,
+        "mem_mb": 475,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 56.0,
+        "mem_mb": 486,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 60.2,
+        "mem_mb": 497,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 64.7,
+        "mem_mb": 508,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 24.5,
+        "mem_mb": 519,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 29.2,
+        "mem_mb": 530,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 33.6,
+        "mem_mb": 541,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 37.4,
+        "mem_mb": 552,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 40.5,
+        "mem_mb": 563,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 42.8,
+        "mem_mb": 574,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 44.6,
+        "mem_mb": 585,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 46.0,
+        "mem_mb": 596,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 47.2,
+        "mem_mb": 607,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 48.6,
+        "mem_mb": 618,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 50.3,
+        "mem_mb": 629,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 52.6,
+        "mem_mb": 640,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 55.6,
+        "mem_mb": 651,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 59.3,
+        "mem_mb": 662,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 63.6,
+        "mem_mb": 673,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 23.3,
+        "mem_mb": 684,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 28.0,
+        "mem_mb": 695,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 32.7,
+        "mem_mb": 366,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 36.9,
+        "mem_mb": 377,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 40.5,
+        "mem_mb": 388,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 43.3,
+        "mem_mb": 399,
+        "rtt_ms": 44
+      }
+    ]
+  },
+  {
+    "id": "gw-nb-03",
+    "hostname": "gw-nb-03.pulse.internal",
+    "zone": "north-bay",
+    "hardware_class": "arm64-gateway",
+    "firmware": "v2.4.3",
+    "status": "online",
+    "battery_pct": 83,
+    "signal_dbm": -61,
+    "version": 1,
+    "target_mode": "turbo",
+    "hardware_spec": "Dual-NIC arm64-gateway rev-C / 256MB NV-SRAM / thermal zone north-bay",
+    "notes": "Synthetic telemetry node 03 deployed on north-bay corridor segment 3",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 43.6,
+        "mem_mb": 417,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 44.9,
+        "mem_mb": 428,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 46.2,
+        "mem_mb": 439,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 48.1,
+        "mem_mb": 450,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 50.5,
+        "mem_mb": 461,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 53.7,
+        "mem_mb": 472,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 57.5,
+        "mem_mb": 483,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 61.9,
+        "mem_mb": 494,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 21.6,
+        "mem_mb": 505,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 26.4,
+        "mem_mb": 516,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 31.0,
+        "mem_mb": 527,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 35.0,
+        "mem_mb": 538,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 38.5,
+        "mem_mb": 549,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 41.2,
+        "mem_mb": 560,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 43.3,
+        "mem_mb": 571,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 44.9,
+        "mem_mb": 582,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 46.1,
+        "mem_mb": 593,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 47.4,
+        "mem_mb": 604,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 48.9,
+        "mem_mb": 615,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 50.8,
+        "mem_mb": 626,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 53.5,
+        "mem_mb": 637,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 56.9,
+        "mem_mb": 648,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 60.9,
+        "mem_mb": 659,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 20.4,
+        "mem_mb": 670,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 25.2,
+        "mem_mb": 681,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 29.9,
+        "mem_mb": 692,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 34.3,
+        "mem_mb": 363,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 38.2,
+        "mem_mb": 374,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 41.5,
+        "mem_mb": 385,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 44.0,
+        "mem_mb": 396,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 45.9,
+        "mem_mb": 407,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 47.4,
+        "mem_mb": 418,
+        "rtt_ms": 11
+      }
+    ]
+  },
+  {
+    "id": "gw-nb-04",
+    "hostname": "gw-nb-04.pulse.internal",
+    "zone": "north-bay",
+    "hardware_class": "arm64-gateway",
+    "firmware": "v2.1.4",
+    "status": "degraded",
+    "battery_pct": 90,
+    "signal_dbm": -64,
+    "version": 1,
+    "target_mode": "standby",
+    "hardware_spec": "Dual-NIC arm64-gateway rev-C / 256MB NV-SRAM / thermal zone north-bay",
+    "notes": "Synthetic telemetry node 04 deployed on north-bay corridor segment 4",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 46.6,
+        "mem_mb": 436,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 48.7,
+        "mem_mb": 447,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 51.5,
+        "mem_mb": 458,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 55.0,
+        "mem_mb": 469,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 59.2,
+        "mem_mb": 480,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 63.7,
+        "mem_mb": 491,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 23.5,
+        "mem_mb": 502,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 28.2,
+        "mem_mb": 513,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 32.6,
+        "mem_mb": 524,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 36.4,
+        "mem_mb": 535,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 39.5,
+        "mem_mb": 546,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 41.8,
+        "mem_mb": 557,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 43.6,
+        "mem_mb": 568,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 45.0,
+        "mem_mb": 579,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 46.2,
+        "mem_mb": 590,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 47.6,
+        "mem_mb": 601,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 49.3,
+        "mem_mb": 612,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 51.6,
+        "mem_mb": 623,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 54.6,
+        "mem_mb": 634,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 58.3,
+        "mem_mb": 645,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 62.6,
+        "mem_mb": 656,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 22.3,
+        "mem_mb": 667,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 27.0,
+        "mem_mb": 678,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 31.7,
+        "mem_mb": 689,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 35.9,
+        "mem_mb": 360,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 39.5,
+        "mem_mb": 371,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 42.3,
+        "mem_mb": 382,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 44.5,
+        "mem_mb": 393,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 46.2,
+        "mem_mb": 404,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 47.5,
+        "mem_mb": 415,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 48.7,
+        "mem_mb": 426,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 50.1,
+        "mem_mb": 437,
+        "rtt_ms": 16
+      }
+    ]
+  },
+  {
+    "id": "gw-nb-05",
+    "hostname": "gw-nb-05.pulse.internal",
+    "zone": "north-bay",
+    "hardware_class": "arm64-gateway",
+    "firmware": "v2.2.0",
+    "status": "online",
+    "battery_pct": 97,
+    "signal_dbm": -67,
+    "version": 1,
+    "target_mode": "balanced",
+    "hardware_spec": "Dual-NIC arm64-gateway rev-C / 256MB NV-SRAM / thermal zone north-bay",
+    "notes": "Synthetic telemetry node 05 deployed on north-bay corridor segment 5",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 52.7,
+        "mem_mb": 455,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 56.5,
+        "mem_mb": 466,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 60.9,
+        "mem_mb": 477,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 65.6,
+        "mem_mb": 488,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 25.4,
+        "mem_mb": 499,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 30.0,
+        "mem_mb": 510,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 34.0,
+        "mem_mb": 521,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 37.5,
+        "mem_mb": 532,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 40.2,
+        "mem_mb": 543,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 42.3,
+        "mem_mb": 554,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 43.9,
+        "mem_mb": 565,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 45.1,
+        "mem_mb": 576,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 46.4,
+        "mem_mb": 587,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 47.9,
+        "mem_mb": 598,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 49.8,
+        "mem_mb": 609,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 52.5,
+        "mem_mb": 620,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 55.9,
+        "mem_mb": 631,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 59.9,
+        "mem_mb": 642,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 64.4,
+        "mem_mb": 653,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 24.2,
+        "mem_mb": 664,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 28.9,
+        "mem_mb": 675,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 33.3,
+        "mem_mb": 686,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 37.2,
+        "mem_mb": 697,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 40.5,
+        "mem_mb": 368,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 43.0,
+        "mem_mb": 379,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 44.9,
+        "mem_mb": 390,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 46.4,
+        "mem_mb": 401,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 47.6,
+        "mem_mb": 412,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 48.9,
+        "mem_mb": 423,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 50.5,
+        "mem_mb": 434,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 52.7,
+        "mem_mb": 445,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 55.5,
+        "mem_mb": 456,
+        "rtt_ms": 21
+      }
+    ]
+  },
+  {
+    "id": "gw-nb-06",
+    "hostname": "gw-nb-06.pulse.internal",
+    "zone": "north-bay",
+    "hardware_class": "arm64-gateway",
+    "firmware": "v2.3.1",
+    "status": "online",
+    "battery_pct": 66,
+    "signal_dbm": -70,
+    "version": 1,
+    "target_mode": "eco",
+    "hardware_spec": "Dual-NIC arm64-gateway rev-C / 256MB NV-SRAM / thermal zone north-bay",
+    "notes": "Synthetic telemetry node 06 deployed on north-bay corridor segment 6",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 62.7,
+        "mem_mb": 474,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 22.5,
+        "mem_mb": 485,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 27.2,
+        "mem_mb": 496,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 31.6,
+        "mem_mb": 507,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 35.4,
+        "mem_mb": 518,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 38.5,
+        "mem_mb": 529,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 40.8,
+        "mem_mb": 540,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 42.6,
+        "mem_mb": 551,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 44.0,
+        "mem_mb": 562,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 45.2,
+        "mem_mb": 573,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 46.6,
+        "mem_mb": 584,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 48.3,
+        "mem_mb": 595,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 50.6,
+        "mem_mb": 606,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 53.6,
+        "mem_mb": 617,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 57.3,
+        "mem_mb": 628,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 61.6,
+        "mem_mb": 639,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 21.3,
+        "mem_mb": 650,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 26.0,
+        "mem_mb": 661,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 30.7,
+        "mem_mb": 672,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 34.9,
+        "mem_mb": 683,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 38.5,
+        "mem_mb": 694,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 41.3,
+        "mem_mb": 365,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 43.5,
+        "mem_mb": 376,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 45.2,
+        "mem_mb": 387,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 46.5,
+        "mem_mb": 398,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 47.7,
+        "mem_mb": 409,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 49.1,
+        "mem_mb": 420,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 51.0,
+        "mem_mb": 431,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 53.5,
+        "mem_mb": 442,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 56.7,
+        "mem_mb": 453,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 60.6,
+        "mem_mb": 464,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 20.0,
+        "mem_mb": 475,
+        "rtt_ms": 26
+      }
+    ]
+  },
+  {
+    "id": "gw-nb-07",
+    "hostname": "gw-nb-07.pulse.internal",
+    "zone": "north-bay",
+    "hardware_class": "arm64-gateway",
+    "firmware": "v2.4.2",
+    "status": "online",
+    "battery_pct": 73,
+    "signal_dbm": -73,
+    "version": 1,
+    "target_mode": "turbo",
+    "hardware_spec": "Dual-NIC arm64-gateway rev-C / 256MB NV-SRAM / thermal zone north-bay",
+    "notes": "Synthetic telemetry node 07 deployed on north-bay corridor segment 7",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 29.0,
+        "mem_mb": 493,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 33.0,
+        "mem_mb": 504,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 36.5,
+        "mem_mb": 515,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 39.2,
+        "mem_mb": 526,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 41.3,
+        "mem_mb": 537,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 42.9,
+        "mem_mb": 548,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 44.1,
+        "mem_mb": 559,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 45.4,
+        "mem_mb": 570,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 46.9,
+        "mem_mb": 581,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 48.8,
+        "mem_mb": 592,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 51.5,
+        "mem_mb": 603,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 54.9,
+        "mem_mb": 614,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 58.9,
+        "mem_mb": 625,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 63.4,
+        "mem_mb": 636,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 23.2,
+        "mem_mb": 647,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 27.9,
+        "mem_mb": 658,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 32.3,
+        "mem_mb": 669,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 36.2,
+        "mem_mb": 680,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 39.5,
+        "mem_mb": 691,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 42.0,
+        "mem_mb": 362,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 43.9,
+        "mem_mb": 373,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 45.4,
+        "mem_mb": 384,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 46.6,
+        "mem_mb": 395,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 47.9,
+        "mem_mb": 406,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 49.5,
+        "mem_mb": 417,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 51.7,
+        "mem_mb": 428,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 54.5,
+        "mem_mb": 439,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 58.1,
+        "mem_mb": 450,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 62.3,
+        "mem_mb": 461,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 21.9,
+        "mem_mb": 472,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 26.7,
+        "mem_mb": 483,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 31.4,
+        "mem_mb": 494,
+        "rtt_ms": 31
+      }
+    ]
+  },
+  {
+    "id": "gw-nb-08",
+    "hostname": "gw-nb-08.pulse.internal",
+    "zone": "north-bay",
+    "hardware_class": "arm64-gateway",
+    "firmware": "v2.1.3",
+    "status": "degraded",
+    "battery_pct": 80,
+    "signal_dbm": -76,
+    "version": 1,
+    "target_mode": "standby",
+    "hardware_spec": "Dual-NIC arm64-gateway rev-C / 256MB NV-SRAM / thermal zone north-bay",
+    "notes": "Synthetic telemetry node 08 deployed on north-bay corridor segment 8",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 37.5,
+        "mem_mb": 512,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 39.8,
+        "mem_mb": 523,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 41.6,
+        "mem_mb": 534,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 43.0,
+        "mem_mb": 545,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 44.2,
+        "mem_mb": 556,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 45.6,
+        "mem_mb": 567,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 47.3,
+        "mem_mb": 578,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 49.6,
+        "mem_mb": 589,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 52.6,
+        "mem_mb": 600,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 56.3,
+        "mem_mb": 611,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 60.6,
+        "mem_mb": 622,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 65.3,
+        "mem_mb": 633,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 25.0,
+        "mem_mb": 644,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 29.7,
+        "mem_mb": 655,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 33.9,
+        "mem_mb": 666,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 37.5,
+        "mem_mb": 677,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 40.3,
+        "mem_mb": 688,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 42.5,
+        "mem_mb": 699,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 44.2,
+        "mem_mb": 370,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 45.5,
+        "mem_mb": 381,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 46.7,
+        "mem_mb": 392,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 48.1,
+        "mem_mb": 403,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 50.0,
+        "mem_mb": 414,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 52.5,
+        "mem_mb": 425,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 55.7,
+        "mem_mb": 436,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 59.6,
+        "mem_mb": 447,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 64.0,
+        "mem_mb": 458,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 23.8,
+        "mem_mb": 469,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 28.5,
+        "mem_mb": 480,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 33.1,
+        "mem_mb": 491,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 37.1,
+        "mem_mb": 502,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 40.5,
+        "mem_mb": 513,
+        "rtt_ms": 36
+      }
+    ]
+  },
+  {
+    "id": "gw-sp-01",
+    "hostname": "gw-sp-01.pulse.internal",
+    "zone": "south-port",
+    "hardware_class": "x86-edge-hub",
+    "firmware": "v2.2.1",
+    "status": "online",
+    "battery_pct": 87,
+    "signal_dbm": -79,
+    "version": 1,
+    "target_mode": "balanced",
+    "hardware_spec": "Dual-NIC x86-edge-hub rev-C / 256MB NV-SRAM / thermal zone south-port",
+    "notes": "Synthetic telemetry node 09 deployed on south-port corridor segment 1",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 41.9,
+        "mem_mb": 531,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 43.1,
+        "mem_mb": 542,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 44.4,
+        "mem_mb": 553,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 45.9,
+        "mem_mb": 564,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 47.8,
+        "mem_mb": 575,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 50.5,
+        "mem_mb": 586,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 53.9,
+        "mem_mb": 597,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 57.9,
+        "mem_mb": 608,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 62.4,
+        "mem_mb": 619,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 22.2,
+        "mem_mb": 630,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 26.9,
+        "mem_mb": 641,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 31.3,
+        "mem_mb": 652,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 35.2,
+        "mem_mb": 663,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 38.5,
+        "mem_mb": 674,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 41.0,
+        "mem_mb": 685,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 42.9,
+        "mem_mb": 696,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 44.4,
+        "mem_mb": 367,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 45.6,
+        "mem_mb": 378,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 46.9,
+        "mem_mb": 389,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 48.5,
+        "mem_mb": 400,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 50.7,
+        "mem_mb": 411,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 53.5,
+        "mem_mb": 422,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 57.1,
+        "mem_mb": 433,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 61.3,
+        "mem_mb": 444,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 20.9,
+        "mem_mb": 455,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 25.7,
+        "mem_mb": 466,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 30.4,
+        "mem_mb": 477,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 34.7,
+        "mem_mb": 488,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 38.4,
+        "mem_mb": 499,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 41.4,
+        "mem_mb": 510,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 43.8,
+        "mem_mb": 521,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 45.5,
+        "mem_mb": 532,
+        "rtt_ms": 41
+      }
+    ]
+  },
+  {
+    "id": "gw-sp-02",
+    "hostname": "gw-sp-02.pulse.internal",
+    "zone": "south-port",
+    "hardware_class": "x86-edge-hub",
+    "firmware": "v2.3.2",
+    "status": "online",
+    "battery_pct": 94,
+    "signal_dbm": -82,
+    "version": 1,
+    "target_mode": "eco",
+    "hardware_spec": "Dual-NIC x86-edge-hub rev-C / 256MB NV-SRAM / thermal zone south-port",
+    "notes": "Synthetic telemetry node 10 deployed on south-port corridor segment 2",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 44.6,
+        "mem_mb": 550,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 46.3,
+        "mem_mb": 561,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 48.6,
+        "mem_mb": 572,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 51.6,
+        "mem_mb": 583,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 55.3,
+        "mem_mb": 594,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 59.6,
+        "mem_mb": 605,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 64.3,
+        "mem_mb": 616,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 24.0,
+        "mem_mb": 627,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 28.7,
+        "mem_mb": 638,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 32.9,
+        "mem_mb": 649,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 36.5,
+        "mem_mb": 660,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 39.3,
+        "mem_mb": 671,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 41.5,
+        "mem_mb": 682,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 43.2,
+        "mem_mb": 693,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 44.5,
+        "mem_mb": 364,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 45.7,
+        "mem_mb": 375,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 47.1,
+        "mem_mb": 386,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 49.0,
+        "mem_mb": 397,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 51.5,
+        "mem_mb": 408,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 54.7,
+        "mem_mb": 419,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 58.6,
+        "mem_mb": 430,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 63.0,
+        "mem_mb": 441,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 22.8,
+        "mem_mb": 452,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 27.5,
+        "mem_mb": 463,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 32.1,
+        "mem_mb": 474,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 36.1,
+        "mem_mb": 485,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 39.5,
+        "mem_mb": 496,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 42.2,
+        "mem_mb": 507,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 44.2,
+        "mem_mb": 518,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 45.7,
+        "mem_mb": 529,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 47.0,
+        "mem_mb": 540,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 48.2,
+        "mem_mb": 551,
+        "rtt_ms": 46
+      }
+    ]
+  },
+  {
+    "id": "gw-sp-03",
+    "hostname": "gw-sp-03.pulse.internal",
+    "zone": "south-port",
+    "hardware_class": "x86-edge-hub",
+    "firmware": "v2.4.3",
+    "status": "online",
+    "battery_pct": 63,
+    "signal_dbm": -53,
+    "version": 1,
+    "target_mode": "turbo",
+    "hardware_spec": "Dual-NIC x86-edge-hub rev-C / 256MB NV-SRAM / thermal zone south-port",
+    "notes": "Synthetic telemetry node 11 deployed on south-port corridor segment 3",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 49.5,
+        "mem_mb": 569,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 52.9,
+        "mem_mb": 580,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 56.9,
+        "mem_mb": 591,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 61.4,
+        "mem_mb": 602,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 66.2,
+        "mem_mb": 613,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 25.9,
+        "mem_mb": 624,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 30.3,
+        "mem_mb": 635,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 34.2,
+        "mem_mb": 646,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 37.5,
+        "mem_mb": 657,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 40.0,
+        "mem_mb": 668,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 41.9,
+        "mem_mb": 679,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 43.4,
+        "mem_mb": 690,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 44.6,
+        "mem_mb": 361,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 45.9,
+        "mem_mb": 372,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 47.5,
+        "mem_mb": 383,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 49.7,
+        "mem_mb": 394,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 52.5,
+        "mem_mb": 405,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 56.1,
+        "mem_mb": 416,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 60.3,
+        "mem_mb": 427,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 64.9,
+        "mem_mb": 438,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 24.7,
+        "mem_mb": 449,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 29.4,
+        "mem_mb": 460,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 33.7,
+        "mem_mb": 471,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 37.4,
+        "mem_mb": 482,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 40.4,
+        "mem_mb": 493,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 42.8,
+        "mem_mb": 504,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 44.5,
+        "mem_mb": 515,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 45.9,
+        "mem_mb": 526,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 47.1,
+        "mem_mb": 537,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 48.4,
+        "mem_mb": 548,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 50.2,
+        "mem_mb": 559,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 52.6,
+        "mem_mb": 570,
+        "rtt_ms": 13
+      }
+    ]
+  },
+  {
+    "id": "gw-sp-04",
+    "hostname": "gw-sp-04.pulse.internal",
+    "zone": "south-port",
+    "hardware_class": "x86-edge-hub",
+    "firmware": "v2.1.4",
+    "status": "degraded",
+    "battery_pct": 70,
+    "signal_dbm": -56,
+    "version": 1,
+    "target_mode": "standby",
+    "hardware_spec": "Dual-NIC x86-edge-hub rev-C / 256MB NV-SRAM / thermal zone south-port",
+    "notes": "Synthetic telemetry node 12 deployed on south-port corridor segment 4",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 58.6,
+        "mem_mb": 588,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 63.3,
+        "mem_mb": 599,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 23.0,
+        "mem_mb": 610,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 27.7,
+        "mem_mb": 621,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 31.9,
+        "mem_mb": 632,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 35.5,
+        "mem_mb": 643,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 38.3,
+        "mem_mb": 654,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 40.5,
+        "mem_mb": 665,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 42.2,
+        "mem_mb": 676,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 43.5,
+        "mem_mb": 687,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 44.7,
+        "mem_mb": 698,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 46.1,
+        "mem_mb": 369,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 48.0,
+        "mem_mb": 380,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 50.5,
+        "mem_mb": 391,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 53.7,
+        "mem_mb": 402,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 57.6,
+        "mem_mb": 413,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 62.0,
+        "mem_mb": 424,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 21.8,
+        "mem_mb": 435,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 26.5,
+        "mem_mb": 446,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 31.1,
+        "mem_mb": 457,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 35.1,
+        "mem_mb": 468,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 38.5,
+        "mem_mb": 479,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 41.2,
+        "mem_mb": 490,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 43.2,
+        "mem_mb": 501,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 44.7,
+        "mem_mb": 512,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 46.0,
+        "mem_mb": 523,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 47.2,
+        "mem_mb": 534,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 48.7,
+        "mem_mb": 545,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 50.8,
+        "mem_mb": 556,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 53.5,
+        "mem_mb": 567,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 56.9,
+        "mem_mb": 578,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 61.0,
+        "mem_mb": 589,
+        "rtt_ms": 18
+      }
+    ]
+  },
+  {
+    "id": "gw-sp-05",
+    "hostname": "gw-sp-05.pulse.internal",
+    "zone": "south-port",
+    "hardware_class": "x86-edge-hub",
+    "firmware": "v2.2.0",
+    "status": "online",
+    "battery_pct": 77,
+    "signal_dbm": -59,
+    "version": 1,
+    "target_mode": "balanced",
+    "hardware_spec": "Dual-NIC x86-edge-hub rev-C / 256MB NV-SRAM / thermal zone south-port",
+    "notes": "Synthetic telemetry node 13 deployed on south-port corridor segment 5",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 24.9,
+        "mem_mb": 607,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 29.3,
+        "mem_mb": 618,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 33.2,
+        "mem_mb": 629,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 36.5,
+        "mem_mb": 640,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 39.0,
+        "mem_mb": 651,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 40.9,
+        "mem_mb": 662,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 42.4,
+        "mem_mb": 673,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 43.6,
+        "mem_mb": 684,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 44.9,
+        "mem_mb": 695,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 46.5,
+        "mem_mb": 366,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 48.7,
+        "mem_mb": 377,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 51.5,
+        "mem_mb": 388,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 55.1,
+        "mem_mb": 399,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 59.3,
+        "mem_mb": 410,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 63.9,
+        "mem_mb": 421,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 23.7,
+        "mem_mb": 432,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 28.4,
+        "mem_mb": 443,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 32.7,
+        "mem_mb": 454,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 36.4,
+        "mem_mb": 465,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 39.4,
+        "mem_mb": 476,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 41.8,
+        "mem_mb": 487,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 43.5,
+        "mem_mb": 498,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 44.9,
+        "mem_mb": 509,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 46.1,
+        "mem_mb": 520,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 47.4,
+        "mem_mb": 531,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 49.2,
+        "mem_mb": 542,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 51.6,
+        "mem_mb": 553,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 54.6,
+        "mem_mb": 564,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 58.4,
+        "mem_mb": 575,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 62.7,
+        "mem_mb": 586,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 22.4,
+        "mem_mb": 597,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 27.2,
+        "mem_mb": 608,
+        "rtt_ms": 23
+      }
+    ]
+  },
+  {
+    "id": "gw-sp-06",
+    "hostname": "gw-sp-06.pulse.internal",
+    "zone": "south-port",
+    "hardware_class": "x86-edge-hub",
+    "firmware": "v2.3.1",
+    "status": "online",
+    "battery_pct": 84,
+    "signal_dbm": -62,
+    "version": 1,
+    "target_mode": "eco",
+    "hardware_spec": "Dual-NIC x86-edge-hub rev-C / 256MB NV-SRAM / thermal zone south-port",
+    "notes": "Synthetic telemetry node 14 deployed on south-port corridor segment 6",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 34.5,
+        "mem_mb": 626,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 37.3,
+        "mem_mb": 637,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 39.5,
+        "mem_mb": 648,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 41.2,
+        "mem_mb": 659,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 42.5,
+        "mem_mb": 670,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 43.7,
+        "mem_mb": 681,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 45.1,
+        "mem_mb": 692,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 47.0,
+        "mem_mb": 363,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 49.5,
+        "mem_mb": 374,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 52.7,
+        "mem_mb": 385,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 56.6,
+        "mem_mb": 396,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 61.0,
+        "mem_mb": 407,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 65.8,
+        "mem_mb": 418,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 25.5,
+        "mem_mb": 429,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 30.1,
+        "mem_mb": 440,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 34.1,
+        "mem_mb": 451,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 37.5,
+        "mem_mb": 462,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 40.2,
+        "mem_mb": 473,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 42.2,
+        "mem_mb": 484,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 43.7,
+        "mem_mb": 495,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 45.0,
+        "mem_mb": 506,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 46.2,
+        "mem_mb": 517,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 47.7,
+        "mem_mb": 528,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 49.8,
+        "mem_mb": 539,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 52.5,
+        "mem_mb": 550,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 55.9,
+        "mem_mb": 561,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 60.0,
+        "mem_mb": 572,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 64.5,
+        "mem_mb": 583,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 24.3,
+        "mem_mb": 594,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 29.0,
+        "mem_mb": 605,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 33.4,
+        "mem_mb": 616,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 37.3,
+        "mem_mb": 627,
+        "rtt_ms": 28
+      }
+    ]
+  },
+  {
+    "id": "gw-sp-07",
+    "hostname": "gw-sp-07.pulse.internal",
+    "zone": "south-port",
+    "hardware_class": "x86-edge-hub",
+    "firmware": "v2.4.2",
+    "status": "online",
+    "battery_pct": 91,
+    "signal_dbm": -65,
+    "version": 1,
+    "target_mode": "turbo",
+    "hardware_spec": "Dual-NIC x86-edge-hub rev-C / 256MB NV-SRAM / thermal zone south-port",
+    "notes": "Synthetic telemetry node 15 deployed on south-port corridor segment 7",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 39.9,
+        "mem_mb": 645,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 41.4,
+        "mem_mb": 656,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 42.6,
+        "mem_mb": 667,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 43.9,
+        "mem_mb": 678,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 45.5,
+        "mem_mb": 689,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 47.7,
+        "mem_mb": 360,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 50.5,
+        "mem_mb": 371,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 54.1,
+        "mem_mb": 382,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 58.3,
+        "mem_mb": 393,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 62.9,
+        "mem_mb": 404,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 22.7,
+        "mem_mb": 415,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 27.4,
+        "mem_mb": 426,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 31.7,
+        "mem_mb": 437,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 35.4,
+        "mem_mb": 448,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 38.4,
+        "mem_mb": 459,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 40.8,
+        "mem_mb": 470,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 42.5,
+        "mem_mb": 481,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 43.9,
+        "mem_mb": 492,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 45.1,
+        "mem_mb": 503,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 46.4,
+        "mem_mb": 514,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 48.2,
+        "mem_mb": 525,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 50.6,
+        "mem_mb": 536,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 53.6,
+        "mem_mb": 547,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 57.4,
+        "mem_mb": 558,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 61.7,
+        "mem_mb": 569,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 21.4,
+        "mem_mb": 580,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 26.2,
+        "mem_mb": 591,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 30.8,
+        "mem_mb": 602,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 34.9,
+        "mem_mb": 613,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 38.5,
+        "mem_mb": 624,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 41.3,
+        "mem_mb": 635,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 43.5,
+        "mem_mb": 646,
+        "rtt_ms": 33
+      }
+    ]
+  },
+  {
+    "id": "gw-sp-08",
+    "hostname": "gw-sp-08.pulse.internal",
+    "zone": "south-port",
+    "hardware_class": "x86-edge-hub",
+    "firmware": "v2.1.3",
+    "status": "degraded",
+    "battery_pct": 98,
+    "signal_dbm": -68,
+    "version": 1,
+    "target_mode": "standby",
+    "hardware_spec": "Dual-NIC x86-edge-hub rev-C / 256MB NV-SRAM / thermal zone south-port",
+    "notes": "Synthetic telemetry node 16 deployed on south-port corridor segment 8",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 42.7,
+        "mem_mb": 664,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 44.1,
+        "mem_mb": 675,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 46.0,
+        "mem_mb": 686,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 48.5,
+        "mem_mb": 697,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 51.7,
+        "mem_mb": 368,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 55.6,
+        "mem_mb": 379,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 60.0,
+        "mem_mb": 390,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 64.8,
+        "mem_mb": 401,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 24.5,
+        "mem_mb": 412,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 29.1,
+        "mem_mb": 423,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 33.1,
+        "mem_mb": 434,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 36.5,
+        "mem_mb": 445,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 39.2,
+        "mem_mb": 456,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 41.2,
+        "mem_mb": 467,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 42.7,
+        "mem_mb": 478,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 44.0,
+        "mem_mb": 489,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 45.2,
+        "mem_mb": 500,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 46.7,
+        "mem_mb": 511,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 48.8,
+        "mem_mb": 522,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 51.5,
+        "mem_mb": 533,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 54.9,
+        "mem_mb": 544,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 59.0,
+        "mem_mb": 555,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 63.5,
+        "mem_mb": 566,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 23.3,
+        "mem_mb": 577,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 28.0,
+        "mem_mb": 588,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 32.4,
+        "mem_mb": 599,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 36.3,
+        "mem_mb": 610,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 39.5,
+        "mem_mb": 621,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 42.0,
+        "mem_mb": 632,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 43.8,
+        "mem_mb": 643,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 45.2,
+        "mem_mb": 654,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 46.4,
+        "mem_mb": 665,
+        "rtt_ms": 38
+      }
+    ]
+  },
+  {
+    "id": "gw-eg-01",
+    "hostname": "gw-eg-01.pulse.internal",
+    "zone": "east-grid",
+    "hardware_class": "riscv-sensor-bridge",
+    "firmware": "v2.2.1",
+    "status": "online",
+    "battery_pct": 67,
+    "signal_dbm": -71,
+    "version": 1,
+    "target_mode": "balanced",
+    "hardware_spec": "Dual-NIC riscv-sensor-bridge rev-C / 256MB NV-SRAM / thermal zone east-grid",
+    "notes": "Synthetic telemetry node 17 deployed on east-grid corridor segment 1",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 46.7,
+        "mem_mb": 683,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 49.5,
+        "mem_mb": 694,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 53.1,
+        "mem_mb": 365,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 57.3,
+        "mem_mb": 376,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 61.9,
+        "mem_mb": 387,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 66.7,
+        "mem_mb": 398,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 26.4,
+        "mem_mb": 409,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 30.7,
+        "mem_mb": 420,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 34.4,
+        "mem_mb": 431,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 37.4,
+        "mem_mb": 442,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 39.8,
+        "mem_mb": 453,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 41.5,
+        "mem_mb": 464,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 42.9,
+        "mem_mb": 475,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 44.1,
+        "mem_mb": 486,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 45.4,
+        "mem_mb": 497,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 47.2,
+        "mem_mb": 508,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 49.6,
+        "mem_mb": 519,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 52.6,
+        "mem_mb": 530,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 56.4,
+        "mem_mb": 541,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 60.7,
+        "mem_mb": 552,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 65.4,
+        "mem_mb": 563,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 25.2,
+        "mem_mb": 574,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 29.8,
+        "mem_mb": 585,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 33.9,
+        "mem_mb": 596,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 37.5,
+        "mem_mb": 607,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 40.3,
+        "mem_mb": 618,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 42.5,
+        "mem_mb": 629,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 44.1,
+        "mem_mb": 640,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 45.3,
+        "mem_mb": 651,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 46.6,
+        "mem_mb": 662,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 48.0,
+        "mem_mb": 673,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 49.9,
+        "mem_mb": 684,
+        "rtt_ms": 43
+      }
+    ]
+  },
+  {
+    "id": "gw-eg-02",
+    "hostname": "gw-eg-02.pulse.internal",
+    "zone": "east-grid",
+    "hardware_class": "riscv-sensor-bridge",
+    "firmware": "v2.3.2",
+    "status": "online",
+    "battery_pct": 74,
+    "signal_dbm": -74,
+    "version": 1,
+    "target_mode": "eco",
+    "hardware_spec": "Dual-NIC riscv-sensor-bridge rev-C / 256MB NV-SRAM / thermal zone east-grid",
+    "notes": "Synthetic telemetry node 18 deployed on east-grid corridor segment 2",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 54.6,
+        "mem_mb": 362,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 59.0,
+        "mem_mb": 373,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 63.8,
+        "mem_mb": 384,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 23.5,
+        "mem_mb": 395,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 28.1,
+        "mem_mb": 406,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 32.1,
+        "mem_mb": 417,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 35.5,
+        "mem_mb": 428,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 38.2,
+        "mem_mb": 439,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 40.2,
+        "mem_mb": 450,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 41.7,
+        "mem_mb": 461,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 43.0,
+        "mem_mb": 472,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 44.2,
+        "mem_mb": 483,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 45.7,
+        "mem_mb": 494,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 47.8,
+        "mem_mb": 505,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 50.5,
+        "mem_mb": 516,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 53.9,
+        "mem_mb": 527,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 58.0,
+        "mem_mb": 538,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 62.5,
+        "mem_mb": 549,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 22.3,
+        "mem_mb": 560,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 27.0,
+        "mem_mb": 571,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 31.4,
+        "mem_mb": 582,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 35.3,
+        "mem_mb": 593,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 38.5,
+        "mem_mb": 604,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 41.0,
+        "mem_mb": 615,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 42.8,
+        "mem_mb": 626,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 44.2,
+        "mem_mb": 637,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 45.4,
+        "mem_mb": 648,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 46.7,
+        "mem_mb": 659,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 48.4,
+        "mem_mb": 670,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 50.6,
+        "mem_mb": 681,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 53.6,
+        "mem_mb": 692,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 57.2,
+        "mem_mb": 363,
+        "rtt_ms": 10
+      }
+    ]
+  },
+  {
+    "id": "gw-eg-03",
+    "hostname": "gw-eg-03.pulse.internal",
+    "zone": "east-grid",
+    "hardware_class": "riscv-sensor-bridge",
+    "firmware": "v2.4.3",
+    "status": "online",
+    "battery_pct": 81,
+    "signal_dbm": -77,
+    "version": 1,
+    "target_mode": "turbo",
+    "hardware_spec": "Dual-NIC riscv-sensor-bridge rev-C / 256MB NV-SRAM / thermal zone east-grid",
+    "notes": "Synthetic telemetry node 19 deployed on east-grid corridor segment 3",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 65.7,
+        "mem_mb": 381,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 25.4,
+        "mem_mb": 392,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 29.7,
+        "mem_mb": 403,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 33.4,
+        "mem_mb": 414,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 36.4,
+        "mem_mb": 425,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 38.8,
+        "mem_mb": 436,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 40.5,
+        "mem_mb": 447,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 41.9,
+        "mem_mb": 458,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 43.1,
+        "mem_mb": 469,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 44.4,
+        "mem_mb": 480,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 46.2,
+        "mem_mb": 491,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 48.6,
+        "mem_mb": 502,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 51.6,
+        "mem_mb": 513,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 55.4,
+        "mem_mb": 524,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 59.7,
+        "mem_mb": 535,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 64.4,
+        "mem_mb": 546,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 24.2,
+        "mem_mb": 557,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 28.8,
+        "mem_mb": 568,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 32.9,
+        "mem_mb": 579,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 36.5,
+        "mem_mb": 590,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 39.3,
+        "mem_mb": 601,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 41.5,
+        "mem_mb": 612,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 43.1,
+        "mem_mb": 623,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 44.3,
+        "mem_mb": 634,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 45.6,
+        "mem_mb": 645,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 47.0,
+        "mem_mb": 656,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 48.9,
+        "mem_mb": 667,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 51.5,
+        "mem_mb": 678,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 54.8,
+        "mem_mb": 689,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 58.7,
+        "mem_mb": 360,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 63.2,
+        "mem_mb": 371,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 22.9,
+        "mem_mb": 382,
+        "rtt_ms": 15
+      }
+    ]
+  },
+  {
+    "id": "gw-eg-04",
+    "hostname": "gw-eg-04.pulse.internal",
+    "zone": "east-grid",
+    "hardware_class": "riscv-sensor-bridge",
+    "firmware": "v2.1.4",
+    "status": "degraded",
+    "battery_pct": 88,
+    "signal_dbm": -80,
+    "version": 1,
+    "target_mode": "standby",
+    "hardware_spec": "Dual-NIC riscv-sensor-bridge rev-C / 256MB NV-SRAM / thermal zone east-grid",
+    "notes": "Synthetic telemetry node 20 deployed on east-grid corridor segment 4",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 31.1,
+        "mem_mb": 400,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 34.5,
+        "mem_mb": 411,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 37.2,
+        "mem_mb": 422,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 39.2,
+        "mem_mb": 433,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 40.7,
+        "mem_mb": 444,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 42.0,
+        "mem_mb": 455,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 43.2,
+        "mem_mb": 466,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 44.7,
+        "mem_mb": 477,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 46.8,
+        "mem_mb": 488,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 49.5,
+        "mem_mb": 499,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 52.9,
+        "mem_mb": 510,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 57.0,
+        "mem_mb": 521,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 61.5,
+        "mem_mb": 532,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 66.3,
+        "mem_mb": 543,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 26.0,
+        "mem_mb": 554,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 30.4,
+        "mem_mb": 565,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 34.3,
+        "mem_mb": 576,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 37.5,
+        "mem_mb": 587,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 40.0,
+        "mem_mb": 598,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 41.8,
+        "mem_mb": 609,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 43.2,
+        "mem_mb": 620,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 44.4,
+        "mem_mb": 631,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 45.7,
+        "mem_mb": 642,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 47.4,
+        "mem_mb": 653,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 49.6,
+        "mem_mb": 664,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 52.6,
+        "mem_mb": 675,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 56.2,
+        "mem_mb": 686,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 60.4,
+        "mem_mb": 697,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 65.0,
+        "mem_mb": 368,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 24.8,
+        "mem_mb": 379,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 29.5,
+        "mem_mb": 390,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 33.7,
+        "mem_mb": 401,
+        "rtt_ms": 20
+      }
+    ]
+  },
+  {
+    "id": "gw-eg-05",
+    "hostname": "gw-eg-05.pulse.internal",
+    "zone": "east-grid",
+    "hardware_class": "riscv-sensor-bridge",
+    "firmware": "v2.2.0",
+    "status": "online",
+    "battery_pct": 95,
+    "signal_dbm": -83,
+    "version": 1,
+    "target_mode": "balanced",
+    "hardware_spec": "Dual-NIC riscv-sensor-bridge rev-C / 256MB NV-SRAM / thermal zone east-grid",
+    "notes": "Synthetic telemetry node 21 deployed on east-grid corridor segment 5",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 37.8,
+        "mem_mb": 419,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 39.5,
+        "mem_mb": 430,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 40.9,
+        "mem_mb": 441,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 42.1,
+        "mem_mb": 452,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 43.4,
+        "mem_mb": 463,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 45.2,
+        "mem_mb": 474,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 47.6,
+        "mem_mb": 485,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 50.6,
+        "mem_mb": 496,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 54.4,
+        "mem_mb": 507,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 58.7,
+        "mem_mb": 518,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 63.4,
+        "mem_mb": 529,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 23.2,
+        "mem_mb": 540,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 27.8,
+        "mem_mb": 551,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 31.9,
+        "mem_mb": 562,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 35.5,
+        "mem_mb": 573,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 38.3,
+        "mem_mb": 584,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 40.5,
+        "mem_mb": 595,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 42.1,
+        "mem_mb": 606,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 43.3,
+        "mem_mb": 617,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 44.6,
+        "mem_mb": 628,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 46.0,
+        "mem_mb": 639,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 47.9,
+        "mem_mb": 650,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 50.5,
+        "mem_mb": 661,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 53.8,
+        "mem_mb": 672,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 57.7,
+        "mem_mb": 683,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 62.2,
+        "mem_mb": 694,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 21.9,
+        "mem_mb": 365,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 26.7,
+        "mem_mb": 376,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 31.2,
+        "mem_mb": 387,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 35.2,
+        "mem_mb": 398,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 38.5,
+        "mem_mb": 409,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 41.1,
+        "mem_mb": 420,
+        "rtt_ms": 25
+      }
+    ]
+  },
+  {
+    "id": "gw-eg-06",
+    "hostname": "gw-eg-06.pulse.internal",
+    "zone": "east-grid",
+    "hardware_class": "riscv-sensor-bridge",
+    "firmware": "v2.3.1",
+    "status": "online",
+    "battery_pct": 64,
+    "signal_dbm": -54,
+    "version": 1,
+    "target_mode": "eco",
+    "hardware_spec": "Dual-NIC riscv-sensor-bridge rev-C / 256MB NV-SRAM / thermal zone east-grid",
+    "notes": "Synthetic telemetry node 22 deployed on east-grid corridor segment 6",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 41.0,
+        "mem_mb": 438,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 42.2,
+        "mem_mb": 449,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 43.7,
+        "mem_mb": 460,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 45.8,
+        "mem_mb": 471,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 48.5,
+        "mem_mb": 482,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 51.9,
+        "mem_mb": 493,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 56.0,
+        "mem_mb": 504,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 60.5,
+        "mem_mb": 515,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 65.3,
+        "mem_mb": 526,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 25.0,
+        "mem_mb": 537,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 29.4,
+        "mem_mb": 548,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 33.3,
+        "mem_mb": 559,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 36.5,
+        "mem_mb": 570,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 39.0,
+        "mem_mb": 581,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 40.8,
+        "mem_mb": 592,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 42.2,
+        "mem_mb": 603,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 43.4,
+        "mem_mb": 614,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 44.7,
+        "mem_mb": 625,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 46.4,
+        "mem_mb": 636,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 48.6,
+        "mem_mb": 647,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 51.6,
+        "mem_mb": 658,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 55.2,
+        "mem_mb": 669,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 59.4,
+        "mem_mb": 680,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 64.0,
+        "mem_mb": 691,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 23.8,
+        "mem_mb": 362,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 28.5,
+        "mem_mb": 373,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 32.7,
+        "mem_mb": 384,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 36.4,
+        "mem_mb": 395,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 39.4,
+        "mem_mb": 406,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 41.7,
+        "mem_mb": 417,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 43.4,
+        "mem_mb": 428,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 44.7,
+        "mem_mb": 439,
+        "rtt_ms": 30
+      }
+    ]
+  },
+  {
+    "id": "gw-eg-07",
+    "hostname": "gw-eg-07.pulse.internal",
+    "zone": "east-grid",
+    "hardware_class": "riscv-sensor-bridge",
+    "firmware": "v2.4.2",
+    "status": "online",
+    "battery_pct": 71,
+    "signal_dbm": -57,
+    "version": 1,
+    "target_mode": "turbo",
+    "hardware_spec": "Dual-NIC riscv-sensor-bridge rev-C / 256MB NV-SRAM / thermal zone east-grid",
+    "notes": "Synthetic telemetry node 23 deployed on east-grid corridor segment 7",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 44.2,
+        "mem_mb": 457,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 46.6,
+        "mem_mb": 468,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 49.6,
+        "mem_mb": 479,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 53.4,
+        "mem_mb": 490,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 57.7,
+        "mem_mb": 501,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 62.4,
+        "mem_mb": 512,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 67.2,
+        "mem_mb": 523,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 26.8,
+        "mem_mb": 534,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 30.9,
+        "mem_mb": 545,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 34.5,
+        "mem_mb": 556,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 37.3,
+        "mem_mb": 567,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 39.5,
+        "mem_mb": 578,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 41.1,
+        "mem_mb": 589,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 42.3,
+        "mem_mb": 600,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 43.6,
+        "mem_mb": 611,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 45.0,
+        "mem_mb": 622,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 46.9,
+        "mem_mb": 633,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 49.5,
+        "mem_mb": 644,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 52.8,
+        "mem_mb": 655,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 56.7,
+        "mem_mb": 666,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 61.2,
+        "mem_mb": 677,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 65.9,
+        "mem_mb": 688,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 25.7,
+        "mem_mb": 699,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 30.2,
+        "mem_mb": 370,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 34.2,
+        "mem_mb": 381,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 37.5,
+        "mem_mb": 392,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 40.1,
+        "mem_mb": 403,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 42.1,
+        "mem_mb": 414,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 43.6,
+        "mem_mb": 425,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 44.8,
+        "mem_mb": 436,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 46.1,
+        "mem_mb": 447,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 47.6,
+        "mem_mb": 458,
+        "rtt_ms": 35
+      }
+    ]
+  },
+  {
+    "id": "gw-eg-08",
+    "hostname": "gw-eg-08.pulse.internal",
+    "zone": "east-grid",
+    "hardware_class": "riscv-sensor-bridge",
+    "firmware": "v2.1.3",
+    "status": "degraded",
+    "battery_pct": 78,
+    "signal_dbm": -60,
+    "version": 1,
+    "target_mode": "standby",
+    "hardware_spec": "Dual-NIC riscv-sensor-bridge rev-C / 256MB NV-SRAM / thermal zone east-grid",
+    "notes": "Synthetic telemetry node 24 deployed on east-grid corridor segment 8",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 50.9,
+        "mem_mb": 476,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 55.0,
+        "mem_mb": 487,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 59.5,
+        "mem_mb": 498,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 64.3,
+        "mem_mb": 509,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 24.0,
+        "mem_mb": 520,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 28.4,
+        "mem_mb": 531,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 32.3,
+        "mem_mb": 542,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 35.5,
+        "mem_mb": 553,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 38.0,
+        "mem_mb": 564,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 39.8,
+        "mem_mb": 575,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 41.2,
+        "mem_mb": 586,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 42.4,
+        "mem_mb": 597,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 43.7,
+        "mem_mb": 608,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 45.4,
+        "mem_mb": 619,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 47.6,
+        "mem_mb": 630,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 50.6,
+        "mem_mb": 641,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 54.2,
+        "mem_mb": 652,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 58.4,
+        "mem_mb": 663,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 63.0,
+        "mem_mb": 674,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 22.8,
+        "mem_mb": 685,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 27.5,
+        "mem_mb": 696,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 31.7,
+        "mem_mb": 367,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 35.4,
+        "mem_mb": 378,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 38.4,
+        "mem_mb": 389,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 40.7,
+        "mem_mb": 400,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 42.4,
+        "mem_mb": 411,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 43.7,
+        "mem_mb": 422,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 44.9,
+        "mem_mb": 433,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 46.3,
+        "mem_mb": 444,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 48.1,
+        "mem_mb": 455,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 50.5,
+        "mem_mb": 466,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 53.7,
+        "mem_mb": 477,
+        "rtt_ms": 40
+      }
+    ]
+  },
+  {
+    "id": "gw-wt-01",
+    "hostname": "gw-wt-01.pulse.internal",
+    "zone": "west-tunnel",
+    "hardware_class": "arm64-relay",
+    "firmware": "v2.2.1",
+    "status": "online",
+    "battery_pct": 85,
+    "signal_dbm": -63,
+    "version": 1,
+    "target_mode": "balanced",
+    "hardware_spec": "Dual-NIC arm64-relay rev-C / 256MB NV-SRAM / thermal zone west-tunnel",
+    "notes": "Synthetic telemetry node 25 deployed on west-tunnel corridor segment 1",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 61.4,
+        "mem_mb": 495,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 66.2,
+        "mem_mb": 506,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 25.8,
+        "mem_mb": 517,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 29.9,
+        "mem_mb": 528,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 33.5,
+        "mem_mb": 539,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 36.3,
+        "mem_mb": 550,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 38.5,
+        "mem_mb": 561,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 40.1,
+        "mem_mb": 572,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 41.3,
+        "mem_mb": 583,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 42.6,
+        "mem_mb": 594,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 44.0,
+        "mem_mb": 605,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 45.9,
+        "mem_mb": 616,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 48.5,
+        "mem_mb": 627,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 51.8,
+        "mem_mb": 638,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 55.7,
+        "mem_mb": 649,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 60.2,
+        "mem_mb": 660,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 64.9,
+        "mem_mb": 671,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 24.7,
+        "mem_mb": 682,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 29.2,
+        "mem_mb": 693,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 33.2,
+        "mem_mb": 364,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 36.5,
+        "mem_mb": 375,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 39.1,
+        "mem_mb": 386,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 41.1,
+        "mem_mb": 397,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 42.6,
+        "mem_mb": 408,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 43.8,
+        "mem_mb": 419,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 45.1,
+        "mem_mb": 430,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 46.6,
+        "mem_mb": 441,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 48.7,
+        "mem_mb": 452,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 51.5,
+        "mem_mb": 463,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 55.0,
+        "mem_mb": 474,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 59.1,
+        "mem_mb": 485,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 63.7,
+        "mem_mb": 496,
+        "rtt_ms": 45
+      }
+    ]
+  },
+  {
+    "id": "gw-wt-02",
+    "hostname": "gw-wt-02.pulse.internal",
+    "zone": "west-tunnel",
+    "hardware_class": "arm64-relay",
+    "firmware": "v2.3.2",
+    "status": "online",
+    "battery_pct": 92,
+    "signal_dbm": -66,
+    "version": 1,
+    "target_mode": "eco",
+    "hardware_spec": "Dual-NIC arm64-relay rev-C / 256MB NV-SRAM / thermal zone west-tunnel",
+    "notes": "Synthetic telemetry node 26 deployed on west-tunnel corridor segment 2",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 27.4,
+        "mem_mb": 514,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 31.3,
+        "mem_mb": 525,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 34.5,
+        "mem_mb": 536,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 37.0,
+        "mem_mb": 547,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 38.8,
+        "mem_mb": 558,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 40.2,
+        "mem_mb": 569,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 41.4,
+        "mem_mb": 580,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 42.7,
+        "mem_mb": 591,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 44.4,
+        "mem_mb": 602,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 46.6,
+        "mem_mb": 613,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 49.6,
+        "mem_mb": 624,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 53.2,
+        "mem_mb": 635,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 57.4,
+        "mem_mb": 646,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 62.0,
+        "mem_mb": 657,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 66.8,
+        "mem_mb": 668,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 26.5,
+        "mem_mb": 679,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 30.7,
+        "mem_mb": 690,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 34.4,
+        "mem_mb": 361,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 37.4,
+        "mem_mb": 372,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 39.7,
+        "mem_mb": 383,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 41.4,
+        "mem_mb": 394,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 42.7,
+        "mem_mb": 405,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 43.9,
+        "mem_mb": 416,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 45.3,
+        "mem_mb": 427,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 47.1,
+        "mem_mb": 438,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 49.5,
+        "mem_mb": 449,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 52.7,
+        "mem_mb": 460,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 56.5,
+        "mem_mb": 471,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 60.8,
+        "mem_mb": 482,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 65.6,
+        "mem_mb": 493,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 25.3,
+        "mem_mb": 504,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 29.9,
+        "mem_mb": 515,
+        "rtt_ms": 12
+      }
+    ]
+  },
+  {
+    "id": "gw-wt-03",
+    "hostname": "gw-wt-03.pulse.internal",
+    "zone": "west-tunnel",
+    "hardware_class": "arm64-relay",
+    "firmware": "v2.4.3",
+    "status": "online",
+    "battery_pct": 99,
+    "signal_dbm": -69,
+    "version": 1,
+    "target_mode": "turbo",
+    "hardware_spec": "Dual-NIC arm64-relay rev-C / 256MB NV-SRAM / thermal zone west-tunnel",
+    "notes": "Synthetic telemetry node 27 deployed on west-tunnel corridor segment 3",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 35.3,
+        "mem_mb": 533,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 37.5,
+        "mem_mb": 544,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 39.1,
+        "mem_mb": 555,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 40.3,
+        "mem_mb": 566,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 41.6,
+        "mem_mb": 577,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 43.0,
+        "mem_mb": 588,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 44.9,
+        "mem_mb": 599,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 47.5,
+        "mem_mb": 610,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 50.8,
+        "mem_mb": 621,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 54.7,
+        "mem_mb": 632,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 59.2,
+        "mem_mb": 643,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 63.9,
+        "mem_mb": 654,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 23.7,
+        "mem_mb": 665,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 28.2,
+        "mem_mb": 676,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 32.2,
+        "mem_mb": 687,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 35.5,
+        "mem_mb": 698,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 38.1,
+        "mem_mb": 369,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 40.1,
+        "mem_mb": 380,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 41.6,
+        "mem_mb": 391,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 42.8,
+        "mem_mb": 402,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 44.1,
+        "mem_mb": 413,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 45.6,
+        "mem_mb": 424,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 47.7,
+        "mem_mb": 435,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 50.5,
+        "mem_mb": 446,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 54.0,
+        "mem_mb": 457,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 58.1,
+        "mem_mb": 468,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 62.7,
+        "mem_mb": 479,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 22.5,
+        "mem_mb": 490,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 27.2,
+        "mem_mb": 501,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 31.5,
+        "mem_mb": 512,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 35.3,
+        "mem_mb": 523,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 38.5,
+        "mem_mb": 534,
+        "rtt_ms": 17
+      }
+    ]
+  },
+  {
+    "id": "gw-wt-04",
+    "hostname": "gw-wt-04.pulse.internal",
+    "zone": "west-tunnel",
+    "hardware_class": "arm64-relay",
+    "firmware": "v2.1.4",
+    "status": "degraded",
+    "battery_pct": 68,
+    "signal_dbm": -72,
+    "version": 1,
+    "target_mode": "standby",
+    "hardware_spec": "Dual-NIC arm64-relay rev-C / 256MB NV-SRAM / thermal zone west-tunnel",
+    "notes": "Synthetic telemetry node 28 deployed on west-tunnel corridor segment 4",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 39.2,
+        "mem_mb": 552,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 40.4,
+        "mem_mb": 563,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 41.7,
+        "mem_mb": 574,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 43.4,
+        "mem_mb": 585,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 45.6,
+        "mem_mb": 596,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 48.6,
+        "mem_mb": 607,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 52.2,
+        "mem_mb": 618,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 56.4,
+        "mem_mb": 629,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 61.0,
+        "mem_mb": 640,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 65.8,
+        "mem_mb": 651,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 25.5,
+        "mem_mb": 662,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 29.7,
+        "mem_mb": 673,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 33.4,
+        "mem_mb": 684,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 36.4,
+        "mem_mb": 695,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 38.7,
+        "mem_mb": 366,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 40.4,
+        "mem_mb": 377,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 41.7,
+        "mem_mb": 388,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 42.9,
+        "mem_mb": 399,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 44.3,
+        "mem_mb": 410,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 46.1,
+        "mem_mb": 421,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 48.5,
+        "mem_mb": 432,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 51.7,
+        "mem_mb": 443,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 55.5,
+        "mem_mb": 454,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 59.8,
+        "mem_mb": 465,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 64.6,
+        "mem_mb": 476,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 24.3,
+        "mem_mb": 487,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 28.9,
+        "mem_mb": 498,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 33.0,
+        "mem_mb": 509,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 36.5,
+        "mem_mb": 520,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 39.3,
+        "mem_mb": 531,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 41.4,
+        "mem_mb": 542,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 42.9,
+        "mem_mb": 553,
+        "rtt_ms": 22
+      }
+    ]
+  },
+  {
+    "id": "gw-wt-05",
+    "hostname": "gw-wt-05.pulse.internal",
+    "zone": "west-tunnel",
+    "hardware_class": "arm64-relay",
+    "firmware": "v2.2.0",
+    "status": "online",
+    "battery_pct": 75,
+    "signal_dbm": -75,
+    "version": 1,
+    "target_mode": "balanced",
+    "hardware_spec": "Dual-NIC arm64-relay rev-C / 256MB NV-SRAM / thermal zone west-tunnel",
+    "notes": "Synthetic telemetry node 29 deployed on west-tunnel corridor segment 5",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 42.0,
+        "mem_mb": 571,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 43.9,
+        "mem_mb": 582,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 46.5,
+        "mem_mb": 593,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 49.8,
+        "mem_mb": 604,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 53.7,
+        "mem_mb": 615,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 58.2,
+        "mem_mb": 626,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 62.9,
+        "mem_mb": 637,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 67.7,
+        "mem_mb": 648,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 27.2,
+        "mem_mb": 659,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 31.2,
+        "mem_mb": 670,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 34.5,
+        "mem_mb": 681,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 37.1,
+        "mem_mb": 692,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 39.1,
+        "mem_mb": 363,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 40.6,
+        "mem_mb": 374,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 41.8,
+        "mem_mb": 385,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 43.1,
+        "mem_mb": 396,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 44.6,
+        "mem_mb": 407,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 46.7,
+        "mem_mb": 418,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 49.5,
+        "mem_mb": 429,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 53.0,
+        "mem_mb": 440,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 57.1,
+        "mem_mb": 451,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 61.7,
+        "mem_mb": 462,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 66.5,
+        "mem_mb": 473,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 26.2,
+        "mem_mb": 484,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 30.5,
+        "mem_mb": 495,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 34.3,
+        "mem_mb": 506,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 37.5,
+        "mem_mb": 517,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 39.9,
+        "mem_mb": 528,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 41.7,
+        "mem_mb": 539,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 43.1,
+        "mem_mb": 550,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 44.3,
+        "mem_mb": 561,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 45.6,
+        "mem_mb": 572,
+        "rtt_ms": 27
+      }
+    ]
+  },
+  {
+    "id": "gw-wt-06",
+    "hostname": "gw-wt-06.pulse.internal",
+    "zone": "west-tunnel",
+    "hardware_class": "arm64-relay",
+    "firmware": "v2.3.1",
+    "status": "online",
+    "battery_pct": 82,
+    "signal_dbm": -78,
+    "version": 1,
+    "target_mode": "eco",
+    "hardware_spec": "Dual-NIC arm64-relay rev-C / 256MB NV-SRAM / thermal zone west-tunnel",
+    "notes": "Synthetic telemetry node 30 deployed on west-tunnel corridor segment 6",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 47.6,
+        "mem_mb": 590,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 51.2,
+        "mem_mb": 601,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 55.4,
+        "mem_mb": 612,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 60.0,
+        "mem_mb": 623,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 64.8,
+        "mem_mb": 634,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 24.5,
+        "mem_mb": 645,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 28.7,
+        "mem_mb": 656,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 32.4,
+        "mem_mb": 667,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 35.4,
+        "mem_mb": 678,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 37.7,
+        "mem_mb": 689,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 39.4,
+        "mem_mb": 360,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 40.7,
+        "mem_mb": 371,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 41.9,
+        "mem_mb": 382,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 43.3,
+        "mem_mb": 393,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 45.1,
+        "mem_mb": 404,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 47.5,
+        "mem_mb": 415,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 50.7,
+        "mem_mb": 426,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 54.5,
+        "mem_mb": 437,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 58.8,
+        "mem_mb": 448,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 63.6,
+        "mem_mb": 459,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 23.3,
+        "mem_mb": 470,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 27.9,
+        "mem_mb": 481,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 32.0,
+        "mem_mb": 492,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 35.5,
+        "mem_mb": 503,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 38.3,
+        "mem_mb": 514,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 40.4,
+        "mem_mb": 525,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 41.9,
+        "mem_mb": 536,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 43.2,
+        "mem_mb": 547,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 44.4,
+        "mem_mb": 558,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 45.9,
+        "mem_mb": 569,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 47.9,
+        "mem_mb": 580,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 50.5,
+        "mem_mb": 591,
+        "rtt_ms": 32
+      }
+    ]
+  },
+  {
+    "id": "gw-wt-07",
+    "hostname": "gw-wt-07.pulse.internal",
+    "zone": "west-tunnel",
+    "hardware_class": "arm64-relay",
+    "firmware": "v2.4.2",
+    "status": "online",
+    "battery_pct": 89,
+    "signal_dbm": -81,
+    "version": 1,
+    "target_mode": "turbo",
+    "hardware_spec": "Dual-NIC arm64-relay rev-C / 256MB NV-SRAM / thermal zone west-tunnel",
+    "notes": "Synthetic telemetry node 31 deployed on west-tunnel corridor segment 7",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 57.2,
+        "mem_mb": 609,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 61.9,
+        "mem_mb": 620,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 66.7,
+        "mem_mb": 631,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 26.2,
+        "mem_mb": 642,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 30.2,
+        "mem_mb": 653,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 33.5,
+        "mem_mb": 664,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 36.1,
+        "mem_mb": 675,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 38.1,
+        "mem_mb": 686,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 39.6,
+        "mem_mb": 697,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 40.8,
+        "mem_mb": 368,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 42.1,
+        "mem_mb": 379,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 43.6,
+        "mem_mb": 390,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 45.7,
+        "mem_mb": 401,
+        "rtt_ms": 37
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 48.5,
+        "mem_mb": 412,
+        "rtt_ms": 39
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 52.0,
+        "mem_mb": 423,
+        "rtt_ms": 41
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 56.1,
+        "mem_mb": 434,
+        "rtt_ms": 43
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 60.7,
+        "mem_mb": 445,
+        "rtt_ms": 45
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 65.5,
+        "mem_mb": 456,
+        "rtt_ms": 47
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 25.2,
+        "mem_mb": 467,
+        "rtt_ms": 11
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 29.5,
+        "mem_mb": 478,
+        "rtt_ms": 13
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 33.3,
+        "mem_mb": 489,
+        "rtt_ms": 15
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 36.5,
+        "mem_mb": 500,
+        "rtt_ms": 17
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 38.9,
+        "mem_mb": 511,
+        "rtt_ms": 19
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 40.7,
+        "mem_mb": 522,
+        "rtt_ms": 21
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 42.1,
+        "mem_mb": 533,
+        "rtt_ms": 23
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 43.3,
+        "mem_mb": 544,
+        "rtt_ms": 25
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 44.6,
+        "mem_mb": 555,
+        "rtt_ms": 27
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 46.3,
+        "mem_mb": 566,
+        "rtt_ms": 29
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 48.6,
+        "mem_mb": 577,
+        "rtt_ms": 31
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 51.6,
+        "mem_mb": 588,
+        "rtt_ms": 33
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 55.3,
+        "mem_mb": 599,
+        "rtt_ms": 35
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 59.5,
+        "mem_mb": 610,
+        "rtt_ms": 37
+      }
+    ]
+  },
+  {
+    "id": "gw-wt-08",
+    "hostname": "gw-wt-08.pulse.internal",
+    "zone": "west-tunnel",
+    "hardware_class": "arm64-relay",
+    "firmware": "v2.1.3",
+    "status": "degraded",
+    "battery_pct": 96,
+    "signal_dbm": -52,
+    "version": 1,
+    "target_mode": "standby",
+    "hardware_spec": "Dual-NIC arm64-relay rev-C / 256MB NV-SRAM / thermal zone west-tunnel",
+    "notes": "Synthetic telemetry node 32 deployed on west-tunnel corridor segment 8",
+    "updated_at": "2026-12-28T10:00:00Z",
+    "telemetry_series": [
+      {
+        "ts_offset_sec": -930,
+        "cpu_pct": 68.5,
+        "mem_mb": 628,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -900,
+        "cpu_pct": 27.7,
+        "mem_mb": 639,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -870,
+        "cpu_pct": 31.4,
+        "mem_mb": 650,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -840,
+        "cpu_pct": 34.4,
+        "mem_mb": 661,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -810,
+        "cpu_pct": 36.7,
+        "mem_mb": 672,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -780,
+        "cpu_pct": 38.4,
+        "mem_mb": 683,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -750,
+        "cpu_pct": 39.7,
+        "mem_mb": 694,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -720,
+        "cpu_pct": 40.9,
+        "mem_mb": 365,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -690,
+        "cpu_pct": 42.3,
+        "mem_mb": 376,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -660,
+        "cpu_pct": 44.1,
+        "mem_mb": 387,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -630,
+        "cpu_pct": 46.5,
+        "mem_mb": 398,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -600,
+        "cpu_pct": 49.7,
+        "mem_mb": 409,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": -570,
+        "cpu_pct": 53.5,
+        "mem_mb": 420,
+        "rtt_ms": 42
+      },
+      {
+        "ts_offset_sec": -540,
+        "cpu_pct": 57.8,
+        "mem_mb": 431,
+        "rtt_ms": 44
+      },
+      {
+        "ts_offset_sec": -510,
+        "cpu_pct": 62.6,
+        "mem_mb": 442,
+        "rtt_ms": 46
+      },
+      {
+        "ts_offset_sec": -480,
+        "cpu_pct": 67.3,
+        "mem_mb": 453,
+        "rtt_ms": 10
+      },
+      {
+        "ts_offset_sec": -450,
+        "cpu_pct": 26.9,
+        "mem_mb": 464,
+        "rtt_ms": 12
+      },
+      {
+        "ts_offset_sec": -420,
+        "cpu_pct": 31.0,
+        "mem_mb": 475,
+        "rtt_ms": 14
+      },
+      {
+        "ts_offset_sec": -390,
+        "cpu_pct": 34.5,
+        "mem_mb": 486,
+        "rtt_ms": 16
+      },
+      {
+        "ts_offset_sec": -360,
+        "cpu_pct": 37.3,
+        "mem_mb": 497,
+        "rtt_ms": 18
+      },
+      {
+        "ts_offset_sec": -330,
+        "cpu_pct": 39.4,
+        "mem_mb": 508,
+        "rtt_ms": 20
+      },
+      {
+        "ts_offset_sec": -300,
+        "cpu_pct": 40.9,
+        "mem_mb": 519,
+        "rtt_ms": 22
+      },
+      {
+        "ts_offset_sec": -270,
+        "cpu_pct": 42.2,
+        "mem_mb": 530,
+        "rtt_ms": 24
+      },
+      {
+        "ts_offset_sec": -240,
+        "cpu_pct": 43.4,
+        "mem_mb": 541,
+        "rtt_ms": 26
+      },
+      {
+        "ts_offset_sec": -210,
+        "cpu_pct": 44.9,
+        "mem_mb": 552,
+        "rtt_ms": 28
+      },
+      {
+        "ts_offset_sec": -180,
+        "cpu_pct": 46.9,
+        "mem_mb": 563,
+        "rtt_ms": 30
+      },
+      {
+        "ts_offset_sec": -150,
+        "cpu_pct": 49.5,
+        "mem_mb": 574,
+        "rtt_ms": 32
+      },
+      {
+        "ts_offset_sec": -120,
+        "cpu_pct": 52.8,
+        "mem_mb": 585,
+        "rtt_ms": 34
+      },
+      {
+        "ts_offset_sec": -90,
+        "cpu_pct": 56.8,
+        "mem_mb": 596,
+        "rtt_ms": 36
+      },
+      {
+        "ts_offset_sec": -60,
+        "cpu_pct": 61.3,
+        "mem_mb": 607,
+        "rtt_ms": 38
+      },
+      {
+        "ts_offset_sec": -30,
+        "cpu_pct": 66.1,
+        "mem_mb": 618,
+        "rtt_ms": 40
+      },
+      {
+        "ts_offset_sec": 0,
+        "cpu_pct": 25.8,
+        "mem_mb": 629,
+        "rtt_ms": 42
+      }
+    ]
+  }
+]

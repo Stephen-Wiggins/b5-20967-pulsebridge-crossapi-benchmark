@@ -1,0 +1,27 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+.legacy-shell {
+  min-width: 1180px;
+  padding: 24px;
+}
+.legacy-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.legacy-table {
+  width: 1140px;
+  border-collapse: collapse;
+}
+.legacy-table th,
+.legacy-table td {
+  border: 1px solid #334155;
+  padding: 8px 12px;
+  text-align: left;
+  white-space: nowrap;
+}

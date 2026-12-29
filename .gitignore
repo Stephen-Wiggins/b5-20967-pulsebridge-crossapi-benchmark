@@ -1,0 +1,10 @@
+node_modules/
+**/node_modules/
+02_initial_workspace/bin/
+03_reference_solution/bin/
+02_initial_workspace/web/dist/
+03_reference_solution/web/dist/
+*.log
+*.tmp
+.DS_Store
+04_verifier/playwright-report/

@@ -1,0 +1,70 @@
+name: Verify PulseBridge CrossAPI #11954
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-20967-crossapi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go 1.22
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22.12'
+          cache: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install npm dependencies and Playwright Chromium
+        run: |
+          npm ci --prefix 04_verifier
+          npm ci --prefix 02_initial_workspace/web
+          npm ci --prefix 03_reference_solution/web
+          npx --prefix 04_verifier playwright install --with-deps chromium
+
+      - name: Cross-OS Go build and unit sanity check
+        run: |
+          cd 03_reference_solution
+          CGO_ENABLED=0 go test ./...
+          GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build ./cmd/server
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build ./cmd/server
+          rm -f server server.exe
+
+      - name: Typecheck & build baseline and reference frontends
+        run: |
+          npm run --prefix 02_initial_workspace/web typecheck
+          npm run --prefix 02_initial_workspace/web build
+          npm run --prefix 03_reference_solution/web typecheck
+          npm run --prefix 03_reference_solution/web build
+
+      - name: Verify reference func-only and baseline expected failure
+        run: |
+          node 04_verifier/verify.mjs 03_reference_solution --mode func-only
+          node 04_verifier/verify.mjs 02_initial_workspace --mode baseline --expect-fail REQ-CROSS-ADAPT
+
+      - name: Verify reference strict (API + Playwright + Performance)
+        run: |
+          node 04_verifier/verify.mjs 03_reference_solution --strict --report 04_verifier/verify_report.json
+
+      - name: Run full verifier self-test (4 mutants + 1 alt valid implementation)
+        run: |
+          bash 04_verifier/self_test.sh
+
+      - name: Upload verification report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b5-20967-pulsebridge-artifacts
+          path: |
+            04_verifier/verify_report.json
+            04_verifier/screenshots/

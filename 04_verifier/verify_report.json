@@ -1,0 +1,87 @@
+{
+  "target": "03_reference_solution",
+  "mode": "full",
+  "strict": true,
+  "total": 8,
+  "passed": 8,
+  "results": [
+    {
+      "id": "C-01",
+      "req": "REQ-LEGACY",
+      "ok": true,
+      "detail": {
+        "total": 32,
+        "gw_nb_01_version": 2
+      }
+    },
+    {
+      "id": "C-02",
+      "req": "REQ-CROSS-ADAPT",
+      "ok": true,
+      "detail": {
+        "desk_pts": 28,
+        "mob_pts": 10,
+        "eink_pts": 6,
+        "gzip_bytes": 488
+      }
+    },
+    {
+      "id": "C-03",
+      "req": "REQ-STORAGE-WAL",
+      "ok": true,
+      "detail": {
+        "restarted": true,
+        "persisted_wal_bytes": 16354
+      }
+    },
+    {
+      "id": "C-04",
+      "req": "REQ-CAS-SYNC",
+      "ok": true,
+      "detail": {
+        "wins": 1,
+        "conflicts": 15,
+        "atomic_abort": true
+      }
+    },
+    {
+      "id": "C-05",
+      "req": "REQ-IDEMPOTENCY",
+      "ok": true,
+      "detail": {
+        "replay_version": 2,
+        "mismatch_status": 409
+      }
+    },
+    {
+      "id": "C-06",
+      "req": "REQ-EXPORT-COMPAT",
+      "ok": true,
+      "detail": {
+        "rows": 32,
+        "bom": true
+      }
+    },
+    {
+      "id": "C-07",
+      "req": "REQ-UI-ADAPT",
+      "ok": true,
+      "detail": {
+        "desk_pts": 28,
+        "mob_pts": 10,
+        "eink_pts": 6,
+        "min_touch_px": 44
+      }
+    },
+    {
+      "id": "C-08",
+      "req": "REQ-PERF-BUDGET",
+      "ok": true,
+      "detail": {
+        "p95_ms": 2.31,
+        "desk_bytes": 2477,
+        "eink_gzip_bytes": 395
+      }
+    }
+  ]
+}
