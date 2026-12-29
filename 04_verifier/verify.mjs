@@ -457,6 +457,7 @@ async function main() {
           const consoleErrors = [];
           const pageErrors = [];
           const badResponses = [];
+          const oversizedListReqs = [];
           let expectingSyncAbort = false;
           const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
           const page = await context.newPage();
@@ -469,6 +470,9 @@ async function main() {
           page.on('pageerror', (err) => pageErrors.push(err.message));
           page.on('response', (res) => {
             if (!res.url().startsWith(baseUrl)) badResponses.push(`external:${res.url()}`);
+            if (res.url().includes('/api/v1/devices?') && res.url().includes('page_size=100')) {
+              oversizedListReqs.push(res.url());
+            }
             if (res.status() >= 400 && !res.url().includes('favicon')) badResponses.push(`${res.status()}:${res.url()}`);
           });
 
@@ -656,6 +660,7 @@ async function main() {
           await page.waitForFunction(() => document.querySelector('[data-testid="inspector-mode"]')?.textContent?.trim() === 'standby');
 
           const filteredBad = badResponses.filter((x) => !x.includes('sync-queue') || !x.startsWith('net::'));
+          assert(oversizedListReqs.length === 0, `UI polled full fleet list unnecessarily: ${oversizedListReqs.join(',')}`);
           assert(consoleErrors.length === 0 && pageErrors.length === 0 && filteredBad.length === 0, `Browser errors: console=${consoleErrors.join(';')} page=${pageErrors.join(';')} net=${filteredBad.join(';')}`);
           return { desk_pts: deskCheck.points, mob_pts: mobCheck.points, eink_pts: einkCheck.pts, min_touch_px: Math.round(mobCheck.minHeight) };
         } finally {
@@ -686,6 +691,7 @@ async function main() {
 
         const listEink = await rawRequest(baseUrl, '/api/v1/devices?page=1&page_size=6');
         assert(listEink.status === 200 && listEink.json?.items?.length === 6, `eink list expected 6 items, got ${listEink.status}`);
+        assert(typeof listEink.json?.fleet_summary?.online === 'number', 'list response missing fleet_summary');
         assert(listEink.json.items.every((d) => d.telemetry_series === undefined), 'list endpoint must omit telemetry_series');
         assert(listEink.buf.length < 12 * 1024, `eink 6-item list payload exceeded 12KB budget: ${listEink.buf.length} bytes`);
 
@@ -705,6 +711,11 @@ async function main() {
         assert(listCapped.json.items.every((d) => d.telemetry_series === undefined), 'capped list must omit telemetry_series');
 
         const deskRaw = await rawRequest(baseUrl, '/api/v1/devices/gw-nb-01/envelope?width=1280&network=broadband');
+        const einkRaw = await rawRequest(baseUrl, '/api/v1/devices/gw-nb-01/envelope?network=3g');
+        assert(
+          listEink.buf.length + einkRaw.buf.length < 12 * 1024,
+          `eink poll pair (list+envelope) exceeded 12KB budget: ${listEink.buf.length}+${einkRaw.buf.length} bytes`
+        );
         const einkGz = await rawSocketHttpGet(port, '/api/v1/devices/gw-nb-01/envelope?network=3g', { 'Accept-Encoding': 'gzip' });
         const ratio = einkGz.body.length / deskRaw.buf.length;
         assert(ratio < 0.5, `eink gzip payload ratio too large: ${einkGz.body.length}/${deskRaw.buf.length} (${ratio.toFixed(2)})`);

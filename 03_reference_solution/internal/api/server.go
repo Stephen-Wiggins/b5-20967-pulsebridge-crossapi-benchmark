@@ -84,11 +84,21 @@ func (s *Server) handleListDevices(w http.ResponseWriter, r *http.Request) {
 	for i := range pageItems {
 		pageItems[i].TelemetrySeries = nil
 	}
+	fleetOnline, fleetDegraded := 0, 0
+	for _, d := range s.store.List("", "", "") {
+		switch d.Status {
+		case "online":
+			fleetOnline++
+		case "degraded":
+			fleetDegraded++
+		}
+	}
 	writeJSON(w, http.StatusOK, map[string]any{
-		"items":     pageItems,
-		"total":     total,
-		"page":      page,
-		"page_size": pageSize,
+		"items":         pageItems,
+		"total":         total,
+		"page":          page,
+		"page_size":     pageSize,
+		"fleet_summary": map[string]int{"online": fleetOnline, "degraded": fleetDegraded},
 	})
 }
 

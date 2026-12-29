@@ -326,12 +326,14 @@ export default function AdaptiveView() {
         setSelectedId(list[0].id);
       }
 
-      const allRes = await fetch('/api/v1/devices?page_size=100');
-      if (allRes.ok) {
-        const allData = await allRes.json();
-        const allItems: DeviceItem[] = allData.items ?? [];
-        const online = allItems.filter((d) => d.status === 'online').length;
-        const degraded = allItems.filter((d) => d.status === 'degraded').length;
+      if (data.fleet_summary && typeof data.fleet_summary.online === 'number') {
+        setFleetCounts({
+          online: data.fleet_summary.online,
+          degraded: Number(data.fleet_summary.degraded ?? 0),
+        });
+      } else {
+        const online = list.filter((d) => d.status === 'online').length;
+        const degraded = list.filter((d) => d.status === 'degraded').length;
         setFleetCounts({ online, degraded });
       }
     } catch {

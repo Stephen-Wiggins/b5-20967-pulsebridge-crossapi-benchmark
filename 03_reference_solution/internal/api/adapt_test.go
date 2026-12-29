@@ -55,16 +55,20 @@ func TestListDevicesProjectionAndPageSizeBounds(t *testing.T) {
 		t.Fatalf("list endpoint leaked telemetry_series in default response")
 	}
 	var listResp struct {
-		Items    []model.Device `json:"items"`
-		Total    int            `json:"total"`
-		Page     int            `json:"page"`
-		PageSize int            `json:"page_size"`
+		Items        []model.Device `json:"items"`
+		Total        int            `json:"total"`
+		Page         int            `json:"page"`
+		PageSize     int            `json:"page_size"`
+		FleetSummary map[string]int `json:"fleet_summary"`
 	}
 	if err := json.Unmarshal(rec.Body.Bytes(), &listResp); err != nil {
 		t.Fatalf("unmarshal default list: %v", err)
 	}
 	if listResp.Total != 32 || listResp.PageSize != defaultListPageSize || len(listResp.Items) != defaultListPageSize {
 		t.Fatalf("unexpected default list bounds: total=%d pageSize=%d len=%d", listResp.Total, listResp.PageSize, len(listResp.Items))
+	}
+	if listResp.FleetSummary["online"]+listResp.FleetSummary["degraded"] == 0 {
+		t.Fatalf("expected non-empty fleet_summary in list response: %+v", listResp.FleetSummary)
 	}
 
 	// 2) E-ink 6-item page must stay well under 12KB budget
