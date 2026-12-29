@@ -1,5 +1,7 @@
 # TASK_SPEC: PulseBridge CrossAPI (#11954 / B5 Cross-End Adaptation Go Microservice)
 
+> **中文导览**：本题要求在既有桌面端 Go 1.22 + React 19 网关运维微服务（`02_initial_workspace/`）上完成**三轮跨端适配演进**，保留原有列表、筛选、单指令与 UTF-8 BOM CSV 导出（`REQ-LEGACY` / `REQ-EXPORT-COMPAT`），新增四档位客户端能力协商（`POST /api/v1/adapt/negotiate`）、字段裁剪与端点保留降采样信封（`GET /api/v1/devices/{id}/envelope`，支持 `Vary` / `ETag` / `304` / `gzip`）、追加式 WAL+原子快照持久化（`REQ-STORAGE-WAL`）、并发乐观锁 CAS 与原子离线同步队列（`POST /api/v1/devices/sync-queue`），以及覆盖桌面 `1280×800`、平板 `768×1024`、手机 `390×844` 与弱网墨水屏的响应式前端（含分页、`localStorage` 队列持久化、协商轮询周期与断网提示）。
+
 ## 1. Background & Multi-Round Progression
 You are extending **PulseBridge**, an existing Go 1.22 edge-gateway telemetry microservice with an attached React 19 + Vite 6 operations UI (`02_initial_workspace/`). Originally built only for wide desktop monitors on a LAN, field engineers now operate PulseBridge across desktops (`1280×800`), tablets (`768×1024`), phones (`390×844`), and throttled low-bandwidth/e-ink handsets (`3g` / `offline-cache`).
 

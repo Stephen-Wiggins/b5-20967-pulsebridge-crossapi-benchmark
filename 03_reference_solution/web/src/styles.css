@@ -215,6 +215,35 @@ body {
   display: block;
 }
 
+.pb-chart-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.pb-list-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pb-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.pb-page-info {
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
 .pb-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

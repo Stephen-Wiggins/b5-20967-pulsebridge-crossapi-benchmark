@@ -282,6 +282,12 @@ async function main() {
       const ptsMob = envMob.json.telemetry_points;
       assert(ptsMob[0].ts_offset_sec === -930 && ptsMob[ptsMob.length - 1].ts_offset_sec === 0, 'downsample must preserve first and last telemetry timestamps');
       assert(!envMob.json.device.hardware_spec, 'mobile compact projection must omit heavy hardware_spec');
+      for (const envItem of [envDesk.json, envMob.json, envEink.json]) {
+        const projSet = new Set(envItem.field_projection || []);
+        for (const k of Object.keys(envItem.device || {})) {
+          assert(projSet.has(k), `profile ${envItem.profile} emitted unprojected field "${k}" outside field_projection`);
+        }
+      }
 
       const envEtag = envMob.headers.get('etag');
       assert(envEtag && envEtag !== envDesk.headers.get('etag'), 'envelope ETag must vary by profile');
@@ -503,6 +509,13 @@ async function main() {
           assert(mobCheck.points <= 12 && mobCheck.points > 0, `Mobile sparkline points not compacted: ${mobCheck.points}`);
           if (reportPath) await page.screenshot({ path: path.join(shotsDir, 'mobile-390.png'), fullPage: false });
 
+          await page.waitForSelector('[data-testid="chart-axis"]', { timeout: 5000 });
+          await page.waitForSelector('[data-testid="page-info"]', { timeout: 5000 });
+          await page.click('[data-testid="page-next"]');
+          await page.waitForFunction(() => document.querySelector('[data-testid="page-info"]')?.textContent?.includes('Page 2/'));
+          await page.click('[data-testid="page-prev"]');
+          await page.waitForFunction(() => document.querySelector('[data-testid="page-info"]')?.textContent?.includes('Page 1/'));
+
           // Low-bandwidth e-ink manual override
           await page.selectOption('[data-testid="profile-override"]', 'low-bandwidth-eink');
           await page.waitForFunction(() => document.querySelector('[data-testid="active-profile"]')?.textContent?.trim() === 'low-bandwidth-eink');
@@ -510,7 +523,7 @@ async function main() {
           assert(einkPoints > 0 && einkPoints <= 8, `E-ink downsample points expected <=8, got ${einkPoints}`);
           if (reportPath) await page.screenshot({ path: path.join(shotsDir, 'eink-mode.png'), fullPage: false });
 
-          // Interactive command + sync-queue flush + reload persistence
+          // Interactive command + persistent localStorage offline queue across reload
           await page.selectOption('[data-testid="profile-override"]', 'auto');
           await page.selectOption('[data-testid="zone-filter"]', 'north-bay');
           await page.waitForSelector('[data-testid="device-card-gw-nb-04"]', { timeout: 5000 });
@@ -521,6 +534,14 @@ async function main() {
 
           await page.selectOption('[data-testid="target-mode-select"]', 'standby');
           await page.click('[data-testid="queue-add-btn"]');
+          await page.waitForFunction(() => document.querySelector('[data-testid="queue-flush-btn"]')?.textContent?.includes('(1)'));
+
+          // Reload BEFORE flushing to verify localStorage queue persistence
+          await page.reload({ waitUntil: 'networkidle' });
+          await page.waitForFunction(() => document.querySelector('[data-testid="queue-flush-btn"]')?.textContent?.includes('(1)'));
+          await page.selectOption('[data-testid="zone-filter"]', 'north-bay');
+          await page.waitForSelector('[data-testid="device-card-gw-nb-04"]', { timeout: 5000 });
+          await page.click('[data-testid="device-card-gw-nb-04"]');
           await page.click('[data-testid="queue-flush-btn"]');
           await page.waitForFunction(() => document.querySelector('[data-testid="inspector-mode"]')?.textContent?.trim() === 'standby');
 

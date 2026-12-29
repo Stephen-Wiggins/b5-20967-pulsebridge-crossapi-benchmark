@@ -122,17 +122,38 @@ func DownsampleTelemetry(series []model.TelemetryPoint, target int) []model.Tele
 
 func BuildDeviceEnvelope(dev model.Device, profileResp model.AdaptNegotiateResponse) model.DeviceEnvelope {
 	pts := DownsampleTelemetry(dev.TelemetrySeries, profileResp.ChartDownsamplePoints)
-	projected := dev
-	projected.TelemetrySeries = nil
-	if profileResp.CompactUnits {
-		projected.HardwareSpec = ""
-		projected.Notes = ""
-		if profileResp.Profile == "low-bandwidth-eink" {
-			projected.Hostname = ""
-			projected.Firmware = ""
-			projected.HardwareClass = ""
-			projected.UpdatedAt = ""
-		}
+	allowed := make(map[string]bool, len(profileResp.FieldProjection))
+	for _, f := range profileResp.FieldProjection {
+		allowed[f] = true
+	}
+	projected := model.Device{
+		ID:         dev.ID,
+		Zone:       dev.Zone,
+		Status:     dev.Status,
+		TargetMode: dev.TargetMode,
+		Version:    dev.Version,
+		BatteryPct: dev.BatteryPct,
+	}
+	if allowed["hostname"] {
+		projected.Hostname = dev.Hostname
+	}
+	if allowed["hardware_class"] {
+		projected.HardwareClass = dev.HardwareClass
+	}
+	if allowed["firmware"] {
+		projected.Firmware = dev.Firmware
+	}
+	if allowed["signal_dbm"] {
+		projected.SignalDBm = dev.SignalDBm
+	}
+	if allowed["hardware_spec"] {
+		projected.HardwareSpec = dev.HardwareSpec
+	}
+	if allowed["notes"] {
+		projected.Notes = dev.Notes
+	}
+	if allowed["updated_at"] {
+		projected.UpdatedAt = dev.UpdatedAt
 	}
 	rawTag := fmt.Sprintf("%s|v%d|%s|%d", dev.ID, dev.Version, profileResp.Profile, len(pts))
 	sum := sha256.Sum256([]byte(rawTag))

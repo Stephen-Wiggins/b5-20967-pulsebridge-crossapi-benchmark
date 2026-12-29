@@ -9,18 +9,18 @@ type TelemetryPoint struct {
 
 type Device struct {
 	ID              string           `json:"id"`
-	Hostname        string           `json:"hostname"`
+	Hostname        string           `json:"hostname,omitempty"`
 	Zone            string           `json:"zone"`
-	HardwareClass   string           `json:"hardware_class"`
-	Firmware        string           `json:"firmware"`
+	HardwareClass   string           `json:"hardware_class,omitempty"`
+	Firmware        string           `json:"firmware,omitempty"`
 	Status          string           `json:"status"`
 	BatteryPct      int              `json:"battery_pct"`
-	SignalDBm       int              `json:"signal_dbm"`
+	SignalDBm       int              `json:"signal_dbm,omitempty"`
 	Version         int64            `json:"version"`
 	TargetMode      string           `json:"target_mode"`
 	HardwareSpec    string           `json:"hardware_spec,omitempty"`
 	Notes           string           `json:"notes,omitempty"`
-	UpdatedAt       string           `json:"updated_at"`
+	UpdatedAt       string           `json:"updated_at,omitempty"`
 	TelemetrySeries []TelemetryPoint `json:"telemetry_series,omitempty"`
 }
 
